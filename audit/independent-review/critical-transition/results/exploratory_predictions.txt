@@ -1,0 +1,20 @@
+H  holdout rho=.01: exact centre .7334, first-order centre 0.7558 , control .4013
+E1 probit(full)-probit(control): exact centre 0.8731, first order 0.9428
+E2 general G: matched coupling delta=4rho/(1+4rho), a*eta=4rho^2, x=.25; lone-only control forecast .4013 in every row
+   gap ratio 0.1765 rho 0.02: c*Ib=-1.9137 exact 0.0546 first-order 0.0544
+   gap ratio 0.1765 rho 0.01: c*Ib=-1.9137 exact 0.0550 first-order 0.0544
+   gap ratio 0.5794 rho 0.02: c*Ib=-0.0000 exact 0.3753 first-order 0.4013
+   gap ratio 0.5794 rho 0.01: c*Ib=-0.0000 exact 0.3878 first-order 0.4013
+   gap ratio 5.0000 rho 0.02: c*Ib=+2.9430 exact 0.9654 first-order 0.9665
+   gap ratio 5.0000 rho 0.01: c*Ib=+2.9430 exact 0.9658 first-order 0.9665
+E3 steps far below rho^2, G=2, rho=.02, c chosen so that the FIRST-ORDER centre is exactly 1 (so first order says .4013)
+   s1/rho^2=4: c=3.797468 l(0)=0.996947 exact 0.3602  first-order .4013
+   s1/rho^2=0.1: c=3.797468 l(0)=0.996947 exact 0.1755  first-order .4013
+   s1/rho^2=0.01: c=3.797468 l(0)=0.996947 exact 0.0080  first-order .4013
+E4 fixed step, G=8, project constants A=2 C=3 b=.06807 eps=1e-4 eta=1: my frozen benchmark law P(S<1/c), and P(S<1/c (1-e^{-c rho L})) at the finite budget
+   c=4 rho=0.01 L=300: eventual 0.9173  at budget 0.9173
+   c=4 rho=0.0025 L=640: eventual 0.9173  at budget 0.9166
+   c=7.35 rho=0.01 L=163.3: eventual 0.4121  at budget 0.4121
+   c=7.35 rho=0.0025 L=640: eventual 0.4121  at budget 0.4121
+   c=12 rho=0.01 L=100: eventual 0.0750  at budget 0.0750
+   c=12 rho=0.0025 L=400: eventual 0.0750  at budget 0.0750

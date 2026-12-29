@@ -1,0 +1,18 @@
+--- G=2 anchors
+a,v,c*,sig2 0.3535533905932738 0.7071067811865475 3.9999999999999996 0.17677669529663687 Ib 0.33333333333333576 K -2.6666666666666567 (claimed 4, 1/3, -8/3)
+rho=0.0125 c=3.809523810 s1=0.0006250000000000001 eta=0.001767767 l(0)=1.0151555 control l(0)=1.0000000000 logbudget=107.892773
+   full exact-centre 0.7282  first order 0.7558  control 0.4013  z_full=0.8573
+rho=0.01 c=3.846153846 s1=0.0004 eta=0.0011313708 l(0)=1.0123478 control l(0)=1.0000000000 logbudget=140.670683
+   full exact-centre 0.7334  first order 0.7558  control 0.4013  z_full=0.8731
+--- expansion remainder l(0)-c*/c-rho K, over rho^2
+G=2 c* 4.0 Ib 0.33333 K -2.6667 [np.float64(-4.31), np.float64(-4.818), np.float64(-5.074), np.float64(-5.203), np.float64(-5.268)]
+G=8 SD c* 4.0 Ib -0.47842 K -5.9137 [np.float64(-3.988), np.float64(-3.212), np.float64(-2.825), np.float64(-2.632), np.float64(-2.536)]
+G=8 raw c* 0.7059 Ib 2.22222 K 0.8627 [np.float64(-1.417), np.float64(-1.446), np.float64(-1.461), np.float64(-1.469), np.float64(-1.472)]
+G=4 b=.6 C=1.5 c* 0.8333 Ib 0.43022 K -1.3081 [np.float64(1.614), np.float64(1.541), np.float64(1.504), np.float64(1.487), np.float64(1.478)]
+--- does the curve separate the deterministic flow? c-root of l(0)=1 vs bisection on forward flow
+G=2 0.02 root of l(0)=1: 3.78622967  flow threshold: 3.7862291
+G=2 0.01 root of l(0)=1: 3.89294703  flow threshold: 3.89294644
+G=8 SD 0.02 root of l(0)=1: 3.5794195  flow threshold: 3.57942005
+G=8 SD 0.01 root of l(0)=1: 3.77754882  flow threshold: 3.7775494
+G=8 b=.6 gaps 1,1 0.02 root of l(0)=1: 1.70111067  flow threshold: 1.70111041
+G=8 b=.6 gaps 1,1 0.01 root of l(0)=1: 1.6836563  flow threshold: 1.68365193

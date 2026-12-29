@@ -1,0 +1,17 @@
+HOLDOUT full 0.7385 (.7334, err +0.0051) control 0.4143 (.4013, err +0.0130) diff 0.3242 se 0.0103 PASS=True
+   first-order .7558 would also pass: err -0.0173; z vs exact +0.75, z vs first order -2.51
+   power at 2,048 paths to separate .7334 from .7558: 2.29 SE
+E1 full 0.73989 control 0.40655 probit diff 0.8794 se 0.0036: z vs exact .8731 +1.7, vs first order .9428 -17.5
+   same statistic on the 4,096-path holdout 0.8553 se 0.0289
+E4 fixed step at project constants: observed | limit law | composite with l(0) (post hoc)
+   c=4 rho=0.01: 0.8777 | 0.9173 | 0.8753   l(0)=1.6840
+   c=4 rho=0.0025: 0.9082 | 0.9173 | 0.9083   l(0)=1.7973
+   c=7.35 rho=0.01: 0.2651 | 0.4121 | 0.2488   l(0)=0.8334
+   c=7.35 rho=0.0025: 0.3771 | 0.4121 | 0.3723   l(0)=0.9587
+   c=12 rho=0.01: 0.0138 | 0.0750 | 0.0091   l(0)=0.4155
+   c=12 rho=0.0025: 0.0554 | 0.0750 | 0.0525   l(0)=0.5673
+E5 (added later) short horizons, pstar .5
+    G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.1 delta 0.285714286 eta 0.113137085 L 5.68192 lone 0 frac 0.57543 se 0.00078 loneF 148.2 loneM 86.0 multi 17.2
+    G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.1 delta 0.285714286 eta 0.113137085 L 5.68192 lone 1 frac 0.33401 se 0.00075 loneF 167.2 loneM 84.1 multi 14.3
+    G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.05 delta 0.166666667 eta 0.0282842712 L 18.563084 lone 0 frac 0.67911 se 0.00074 loneF 1739.5 loneM 820.7 multi 11.5
+    G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.05 delta 0.166666667 eta 0.0282842712 L 18.563084 lone 1 frac 0.40168 se 0.00078 loneF 1954.7 loneM 664.2 multi 10.0

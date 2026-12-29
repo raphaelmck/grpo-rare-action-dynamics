@@ -1,0 +1,38 @@
+A. three actions, kappa=0, A=C=2. slope over the last two rarity octaves-of-ten
+lam=-0.500 pred= 0.667 local slopes [0.668 0.665 0.666]
+lam=-0.200 pred= 0.833 local slopes [0.826 0.831 0.833]
+lam= 0.000 pred= 1.000 local slopes [0.988 0.998 1.   ]
+lam= 0.200 pred= 1.250 local slopes [1.235 1.248 1.25 ]
+lam= 0.333 pred= 1.500 local slopes [1.483 1.498 1.5  ]
+lam= 0.500 pred= 2.000 local slopes [1.98  1.998 2.   ]
+lam= 0.600 pred= 2.500 local slopes [2.475 2.497 2.5  ]
+lam= 0.700 pred= 3.333 local slopes [3.299 3.33  3.333]
+B. C<B (violates the theorem hypothesis, still positive definite): A=2,B=1,C=.8 pred 2
+[1.996 2.    2.   ]
+C. lam>=1 with C large enough for positive definiteness; T (inf = not reached by 1e40)
+1.0 [3.40155549e+01 1.47278845e+02 3.02027131e+04 6.06934838e+09
+ 1.02510331e+21]  rho*log T [0.1058 0.0998 0.1032 0.1126 0.1209]
+1.2 [  35.05034532 1814.49806715           inf           inf           inf]  rho*log T [0.1067 0.1501    inf    inf    inf]
+D. tabular softmax with n negative-advantage competitors, unequal rewards; pred exponent n+1
+1 [0, -1.7, 0.3] slopes [1.81  1.98  1.998]
+2 [0, -1.7, -0.6, 0.3] slopes [2.575 2.953 2.995]
+3 [0, -1.7, -0.6, -1.1, 0.3] slopes [3.267 3.914 3.991]
+E. general Gram, two competitors: lam_eff = m^T G^-1 1
+lam_eff=-0.416 pred=0.706 slopes [0.705 0.706]
+lam_eff=0.086 pred=1.094 slopes [1.094 1.094]
+lam_eff=0.297 pred=1.423 slopes [1.424 1.423]
+lam_eff=0.462 pred=1.860 slopes [1.867 1.865]
+F. no competitor (r_F=r_H): pred 1
+[0.998 0.999 1.   ]
+G. intermediate competitor r_F=.15 between H and M
+[2.016 2.002 2.   ]
+H. natural-gradient flow, same rewards: T and T/log(1/rho)
+[2.09252379 3.02558647 3.95703251 4.88831338] [0.30292384 0.32849888 0.34370348 0.35382792]
+I. infinite group with SD normalization: pred 1/(2(1-lam)); raw advantages: 1/(1-lam)
+lam=0.333 pop-norm pred 0.750 [0.757 0.751 0.75 ]  raw pred 1.5 [1.5 1.5 1.5]
+lam=0.500 pop-norm pred 1.000 [1.002 1.    1.   ]  raw pred 2.0 [1.999 2.    2.   ]
+lam=0.600 pop-norm pred 1.250 [1.25 1.25 1.25]  raw pred 2.5 [2.498 2.5   2.5  ]
+J. perturbing the overlap at accessible rarity: T(lam)/T(.5)
+0.02 24.47 {0.4: np.float64(0.78), 0.45: np.float64(0.88), 0.55: np.float64(1.16), 0.6: np.float64(1.39)}
+0.005 222.11 {0.4: np.float64(0.59), 0.45: np.float64(0.75), 0.55: np.float64(1.42), 0.6: np.float64(2.18)}
+0.00125 2923.73 {0.4: np.float64(0.38), 0.45: np.float64(0.59), 0.55: np.float64(1.88), 0.6: np.float64(4.14)}

@@ -1,0 +1,101 @@
+\section{Design and secondary readouts}\label{app:panel}
+\lead{Screen and implementation.} Each of six role assignments had 2,048 candidate displays. For temperatures 1 to 4 in increments of $.25$, eligibility required $h>.5$, $.001\le m\le .02$ and $f\ge .005$. Within each assignment, rank by $\log^2(f/.05)+\log^2(m/.005)$ and retain the best 64. Minimizing pooled distance selected temperature two. Of 1,878 eligible displays we used 384, randomly assigning 43 to training in each of four assignments and 42 in each of the remaining two. The smallest number was omitted in 64 of 128 test items versus 2,445 of 12,288 candidates. Across the 384 unfiltered displays, 79 already give $M$ probability at least $.10$. The training, held-out and unfiltered panels have disjoint input multisets. The 32 always-rare test items satisfy $m\le.02$ for every order. Thus balancing position counts still leaves considerable selection on content.
+
+We used a BF16 backbone, scaled dot-product attention, FP32 selected letter logits and FP32 low-rank adapters with scale parameter 16 and no dropout. No role shifts were applied. AdamW used $(.9,.999)$, $\epsilon=10^{-8}$, zero weight decay and no schedule or clipping. For block $j=0,\ldots,29$ use seed $2710001+10j$, separate Python random streams at offsets one and two for prompts and uniforms, and float64 sampling in $H,F,M$ order. One update uses a single display. There were 90,000 updates across 150 trajectories, approximately 8.45 H100-hours. Final adapters reproduced the full held-out readouts on restoration. Update 300 is a measured landmark, without a restorable checkpoint.
+
+\lead{Inference and influence.} For $w$ positive and $l$ negative pairs the exact two-sided reference is twice the smaller binomial tail on $w+l$ trials with probability one half, capped at one. Exact binomial intervals for the positive fraction are $[.653,.944]$ and $[.735,.979]$ for $A0-B0$ and $A0-P0$. Dropping one block yields mean ranges $[.886,.990]$ and $[.784,.898]$. Bootstrap analyses share a resampling matrix (seed 2719002). A paired sign is a property of the specified joint simulation. A difference of marginal expectations does not require the same coupling. Neither uncertainty calculation resamples panels or model families.
+
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\captionof{table}{\textbf{Panel dependence at update 300.} Mean differences in within-display log omission odds against the correct answer with descriptive 95\% paired intervals. The last two constructions are auxiliary challenges on the unfiltered items. Substitution uses a sorted duplicate in place of a missing entry.}
+\label{tab:panels}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Panel & $A0-B0$ & $A0-P0$\\\midrule
+Screened & $.928\ [.613,1.230]$ & $.845\ [.560,1.142]$\\
+Six orders & $.787\ [.524,1.040]$ & $.706\ [.469,.954]$\\
+Five other orders & $.759\ [.506,1.003]$ & $.678\ [.450,.916]$\\
+Rare in all orders & $.810\ [.537,1.072]$ & $.740\ [.490,1.000]$\\
+Unfiltered & $.637\ [.425,.843]$ & $.554\ [.366,.751]$\\
+Rotation 1 & $.636\ [.423,.844]$ & $.546\ [.360,.742]$\\
+Rotation 2 & $.627\ [.420,.828]$ & $.540\ [.358,.731]$\\
+Both errors short & $.413\ [.266,.557]$ & $.368\ [.238,.504]$\\
+Substitution & $1.031\ [.690,1.357]$ & $.937\ [.625,1.260]$\\\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+On the always-rare subset the absolute differences are $+.0104$ and $+.0103$ pp in table order. Across the complete six-order panel both intervals for absolute effects include zero. Where both errors are short, the bonus effects on $\log(m/f)$ are $-.211$ $[-.272,-.156]$ under $A$ and $-.217$ $[-.322,-.111]$ under $B$. General slowing of suppression and learning position or length cues remain viable accounts. Positive effects on these readouts cannot establish semantic understanding of omissions.
+
+\lead{Final neutral policies.} At 600 mean $M$ for $A0,B0,P0$ is $.04495,.01759,.01609$ percent on test and $.05924,.02950,.02853$ percent on training. The $A0-P0$ absolute gap is positive in 28 test and 26 training pairs. The training log contrast against $F$ is $-.111$ $[-.167,-.057]$. For a frozen checkpoint, a group that includes $M$ and a different action under a bonus has probability $1-(1-m)^8-m^8$ on a given prompt \citep[Prop.~3.2, Eq.~7]{liao}. Average this hazard over training prompts, then average the resulting geometric waiting distributions across checkpoints. Median waits are 165, 407 and 383 updates. They omit all policy evolution and optimizer feedback.
+
+\subsection{Digit-generation check}\label{app:digits}
+The digit head maps 64 projected frozen prefix features to ten scores. Training uses Adam at $.003$, temperature three, eight completions per prompt and $\kappa=.1$. The intended reference mass of a sequence determines its reference token conditionals by summing suffix probabilities. The tokenwise sampled penalty depends on the prefixes visited. This differs from a single categorical update over 1,000 strings. Each paired stream draws 100 training prompts with replacement, visiting 50.47 distinct prompts on average. Intervals use 20,000 paired stream resamples (seed 7363456). There are 7 and 8 positive differences out of 30 on the training pool and reordered inputs. Five of 52 unseen targets have positive seed-averaged differences. Dropping one target gives a mean between $-.119$ and $-.112$. Targets share trained models.
+
+The expected raw local gradient at initialization predicts positive same-input movement on 62 of 64 training inputs. The mean derivative is $+.0374$ per learning-rate unit, falling to $+.00267$ for the training-average update evaluated on unseen inputs. A finite Adam trajectory can disagree with both. Under flat rewards the unseen mean gap is $-.215$, and penalizing both errors gives $+.019$ $[-.023,.062]$. In post hoc checks across six projections the unseen means range from $-.141$ to $-.040$. With sampled rewards and the detached penalty averaged over all on-policy prefixes and actions, the original projection gives $-.039$. The paired change of $+.077$ $[-.006,.165]$ leaves the role of penalty sampling open.
+
+\section{Historical tests with a strict reward advantage}\label{app:history}
+\subsection{What was predicted and what failed}
+Every historical allocation task in Table~\ref{tab:past} paid $M$ a $.3$ bonus. The number study rewarded selecting the smallest of three numbers and penalized the runner-up. It used temperature 2.5 and fixed role shifts calibrated to $.5\%$ initial training $M$. Copy rewarded an internal insertion and penalized an endpoint substitution, with temperature three and no shifts. Historical sorting used the present screened displays. In all three, exposure means expected draws through 600 and the primary time is capped at 2,400. Table~\ref{tab:past} keeps incidence separate. Historical number and copy used independent cohorts. A later diagnostic study matched blocks across those tasks.
+
+\lead{Number and copy.} Each had three frozen criteria. (1) At least 14 of 20 exposure wins and at least 200 updates saved. Number passed with 16 wins and $523.05$ saved. Copy failed with 19 wins and $69.45$ saved. Mean extra draws were $1.634$ and $1.832$. One copy pair supplied 1,315 of the 1,389 total updates saved. (2) Arm $C$ kept $q_A$ and used $\kappa=.01$. For both mean exposure and capped time the absolute $B-C$ gap had to be below half the absolute $A-C$ gap. Number passed both. Copy passed exposure but failed time ($105.50>18.025$). (3) On forced $7H/1F$ groups the two pooled reference responses in $\log(m/h)$ and $\log(f/h)$ had to be positive with ratio in $[.2,.8]$. Both ratios failed ($.820,.908$). No omission was sampled in this probe.
+
+\lead{Sorting.} The single timing tie was jointly censored. Six pairs established only under $A$ and none only under $B$ (secondary exact paired $p=.03125$). Among 23 jointly established pairs there were ten $A$ wins and thirteen $B$ wins. For comparison the number and copy allocation studies had 14 versus zero and two versus zero discordances (exact paired $p=.000122,.50$). The earlier sorting study had a median saving of $5.5$. The directional, magnitude and original joint timing criteria all failed, as did the separate exposure requirement of at least 21 wins and a positive mean. A terminal probability gap of $22.6$ pp at 2,400 shrank to $4.4$ pp at 4,800. These are historical aggregate summaries. The earlier sorting trajectories were unavailable for independent reconstruction in this revision.
+
+\lead{Different interventions.} A separate coefficient study on number gave 17 of 20 confirmations at $.1$ and none at $.001$ or zero. Discovery times agreed across the three coefficients in 17 blocks. Omitting only the sampled $F$ penalty gradient retains its reward and the divisor eight. Full, omitted and zero-penalty runs in separate studies gave 17, 6 and 0 confirmations on number and 2, 0 and 2 on copy. Copy failed the full-versus-omitted incidence comparison ($p=.50$). None of these manipulations is the proportional reference intervention, a change to the starting policy or replacement of sampled k3 by its expectation.
+
+\subsection{Five diagnostic decisions and the precision audit}
+Twenty new matched blocks used the original and reduced references through 600. Fixed probes used pre-update states at 200, 400 and 600. The following ratios divide pooled means on original histories. The first three predictions preceded access to the copy allocation results. The last two were exploratory forecasts frozen after both historical studies.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{\textbf{Frozen production scores.} In rows with a multiplier, copy had to fall strictly below that fraction of number. The third row is a number-only test.}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+Readout & Number & Copy & Required & Decision\\\midrule
+Residual projected transfer $R$ & $.694$ & $.283$ & $.70$ & Pass\\
+Actual substitution transfer $Q$ & $.632$ & $.573$ & $.80$ & Fail\\
+Adaptive vs.\ forward residual magnitude & $.00145$ vs.\ $.02206$ & --- & Larger & Fail\\
+Local squared gradient norm & $2289.15$ & $1950.74$ & $.85$ & Fail\\
+Pure held-out reward response & $.01779$ & $.01352$ & $.75$ & Fail\\\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+Project the local $y$ gradient off the local $x$ gradient in the inverse Adam denominator metric at zero current input. $R$ divides its residual inner product with the held-out $y$ gradient by the residual squared norm. The residual product gap of 14,937 was offset by $-11,374$ along the competitor direction. Mean projection slopes were $.585$ and $.784$, with 32 and 53 of 60 above $.5$. A shared-gradient timing comparison requiring slopes in $(0,.5]$, common competitor gradient, fixed metric and nonnegative residual overlaps therefore lacks its premises. $Q$ uses the held-out to local response to replacing $8H$ by $7H/1M$, changing penalty and reward. The production number denominator interval included zero. FP32 evaluation of those displacements gives $.529,.358$ and a copy-to-number ratio $.676$ that would pass the earlier $.80$ threshold. It leaves the BF16 decision unchanged.
+
+The FP32 $7H/1F$ reference response is $.01554$ versus $.00635$, with signed competitor inputs $.21653$ versus $.08187$. The responses per pooled input are $.07178$ versus $.07761$, difference $-.00583$ $[-.01489,.00714]$. The larger number response accompanies a larger dose. Sensitivity per unit was never independently randomized.
+
+\lead{Immediate effects and cumulative attribution.} For progress $Y_{t+1}-Y_t$ let $X_t$ compare the actual update to one recomputing both optimizer moments after deleting the current omission reward contrast. Discard the alternative branch. Summing $X_t$ and the remaining movement telescopes to total progress. A separate estimator samples one state in each 100-update stratum on each parent. At each of the 480 selected states it averages linear projections over 45 group count vectors. The forward-corrected version adds weighted deviations from this approximation on dominant and sampled tail groups. Multiplying by the stratum length and summing estimates an immediate-effect total. Conditional group averaging and realized probes need not agree on the same paths. These are applications of gradient projection and within-run attribution \citep[Prop.~1]{ren} \citep[Sec.~3.2]{tracin} \citep[Eq.~1]{shapley}. Adam-aware similarity is also established \citep[Def.~3.1]{less}. Propagated deletion asks a further question \citep[Defs.~2--3]{hara}.
+
+Across 480 fixed intervention comparisons the mean absolute forward versus linear discrepancy fell from $.018971$ under BF16 to $.0000805$ under FP32. These probes are separate from the 480 randomly selected states. Total BF16 $A-B$ log gaps were $+.983,+.538$. Immediate sums were $-.020,-.007$ and remaining movement $+1.003,+.545$. First-order conditional estimates were $+.046,+.021$ and BF16 forward-corrected estimates $+.042,-.001$. Replaying the same 693 natural deletions in FP32 gives $+.0392$ $[.0170,.0628]$ and $+.0164$ $[-.0057,.0434]$, with both paired precision-change intervals spanning zero. These results supersede any inference from the production signs alone.
+
+AdamW carries earlier reward inputs forward in its moments. The remainder includes those delayed effects mechanically. A sensitivity calculation extending the first-moment weights for 400 terms, freezing denominator, direction and panel gradient and ignoring future policy feedback, gives $+.476,+.223$ (about 49\% and 41\% of the gaps). Truncation at 600 gives $+.432,+.202$. Scaling the whole projected effect this way also scales denominator terms heuristically. Neither ratio identifies a causal share. Two systems can agree on the parent and every one-step branch while behaving differently after repeated deletions, because later states off that support are unrestricted.
+
+\subsection{Why the previous timing argument stops at the tie}
+Prior work studies softmax escape \citep[Thm.~1]{gravity}, minimum-probability bounds \citep[Thm.~2]{globalpg}, committal rates \citep[Thm.~7]{commitment}, shared parameters \citep[Thm.~6]{escape} and cumulative visits \citep[App.~A, Eqs.~209--210]{mei}. In a single-prompt, independent-logit sampled SGD model with the strict bonus, suppressing $F$ contributes a square-root factor to $m$. In fact $m=\rho\sqrt{(f/f_0)(h/h_0)}\exp(3J/2)$, where $J$ accumulates learning-rate-weighted ascent coefficients on $\nabla y$ in the $(x,y)$ basis. This follows by eliminating the cumulative $x$ coefficient using Gram entries $(2,1,2)$. With $f_0$ fixed and $q=p_0$, the small-step rarity prediction for learning-rate time is of order $\min\{\rho^{-2},1/(\rho\sqrt\kappa)\}$. The first scale comes from integrating $\rho/\sqrt t$ as $f$ decays like $1/t$, the second from integrating $\rho\sqrt\kappa$ once restoration limits suppression. This argument needs a positive reward advantage to turn opportunities into growth.
+
+With $f_0=.06807$ and nine rarities from $.01$ to $.0000390625$, sampled simulations with step proportional to inverse squared log rarity gave tail slopes $1.997$ $[1.987,2.008]$ and $1.017$ $[1.008,1.024]$ for zero and $.1$ penalty. The first four slopes were $1.766,1.251$. All paths confirmed (512 and 256 per level, 5,000 path resamples for the rarest-four fits). A different regime has $f_0=z\rho$ and $q_F=sf_0$, $q_M=\rho$. Suppression now starts on the same clock as omission growth. At fixed $\kappa=.1$ the independent-logit limiting times in $\rho\eta$ units fall from $1.050$ to $.816$ at $z=13.614$ and $.523$ to $.491$ at $z=4.6004$ when $s$ rises from $.1$ to one. These model calculations concern the strict bonus and the $B$ allocation family. They supply no neural timing prediction for tied rewards or proportional redistribution.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{\textbf{Correspondence of model assumptions to experiments.} A matched treatment does not imply matching gradient geometry. No neural run takes a rarity or vanishing-step limit.}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.17\linewidth}p{.26\linewidth}p{.26\linewidth}p{.23\linewidth}@{}}
+\toprule
+Study & Satisfied & Different from model & Unmeasured or unresolved\\\midrule
+Sorting $A0,P0$ & Ties, matched odds, sampled k3 & Many prompts, adaptive updates & Effective gradient coupling over time\\
+Sorting $A0,B0$ & Ties, common initial policy & Conditional target changes & Effect of competitor alone\\
+Bonus letter studies & Strict winner, fixed references & Heterogeneous starts, shared adapters & Timing exponents, policy feedback\\
+Digit generation & Ties, sequence odds matched & Token penalties, many strings & Cause of negative mean\\
+Fixed probes & Same state within a probe & Forced draws, slope violations & Behavior after repeated deletion\\\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+\section{Frozen continuation design, unscored}\label{app:future}
+At update 600 each of the 30 $A0,P0$ parent pairs would supply bonus and neutral children with common original reference $A$, fresh empty AdamW and matched new streams for 2,400 updates. Let $U_{hr}$ be time-average held-out $M$ probability for history $h$ and reward $r$, $b_h$ its parent value, $G_{hr}=U_{hr}-b_h$ and $C_h=U_{h+}-U_{h0}$. The frozen order tests positive sign predominance first for $I=C_A-C_P$, then only upon support for $D=G_{A+}-G_{P+}$. Each uses the two-sided $.05$ sign reference on non-ties. As parents differ, this binomial reference need not give exact heterogeneous-parent coverage. A five-pp magnitude benchmark concerns only the mean raw gap $U_{A+}-U_{P+}$.
+
+Since $I=D-(G_{A0}-G_{P0})$, additive neutral drift cancels, but bonus-dependent effects of switching $P$ to $A$ remain. More opportunities can contribute. A positive interaction can reflect less suppression under $A$ even if neither bonus response is positive. It cannot alone establish positive mean growth, uninterrupted persistence or a specific mechanism. No outcome has been assigned to either test.

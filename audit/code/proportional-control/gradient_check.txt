@@ -1,0 +1,19 @@
+Release primitives, calibration hashes and 54/32 rare membership counts verified
+150 unique indices, 30 shared schedules, digest 5e00d24e2f942925ceed7abffb3e83f03e21108bde40f9280681b31953ee77fe
+4 states, 6561 ordered groups each, max FP64 discrepancy 1.7763568394002505e-15
+4 states, 45 count types each, max FP32 discrepancy 5.367642677001072e-07
+q_M A, P, absolute increment, mean relative increment, min/max relative 0.009514788271803562 0.009820198423297632 0.0003054101514940696 0.03333612739529843 0.005354196298524849 0.15795538871044879
+c0 min, mean, max 0.002064121118948832 0.009854132884574748 0.02065704066428321
+conditional log reference gap A-B and P-B 0.03275125131449226
+conditional gain matching kappa min/mean/max 0.08635911277321703 0.09684096313793256 0.0994674318445939
+initial positive/negative/tie pooled y coefficient [9.26764703e-01 7.32352943e-02 3.06017776e-09]
+initial RMS, mean absolute pooled y coefficient 0.00014084852122150156 5.6030692309016386e-05
+independent logits negative slope probability, mean A-P slope, A-B, ratio 0.058283052763910596 0.0030801314029597834 0.0031412134332585956 0.9805546386462993
+c/c0, pooled y A-P, A-B (means of local coefficients)
+0.25 -2.290576136205522e-05 7.63525378735174e-06
+0.5 -1.527050757470348e-05 1.527050757470348e-05
+1 0.0 3.054101514940696e-05
+2 3.054101514940696e-05 6.108203029881392e-05
+4 9.162304544822088e-05 0.00012216406059762785
+FP32 maximum conditional log-odds mismatch vs A 4.76837158203125e-07
+orthogonal logit coordinates Adam first A-P conditional response / lr, all-H contribution [0.65093747 0.70921758]

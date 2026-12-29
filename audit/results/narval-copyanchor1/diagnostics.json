@@ -1,0 +1,21 @@
+{
+  "same_discovery_AB": 16,
+  "latest_discovery": [
+    93,
+    171,
+    93,
+    93
+  ],
+  "first_establishment": 1040,
+  "mean_steps": {
+    "A_flag": -0.004907522226373354,
+    "A_miss": -0.0059753046681483585,
+    "B_flag": -0.010682526603341102,
+    "B_miss": -0.0112196517487367
+  },
+  "raw_both_positive": 60,
+  "adam_leave_one_seed_out_range": [
+    0.8366015886585373,
+    1.078984314405949
+  ]
+}

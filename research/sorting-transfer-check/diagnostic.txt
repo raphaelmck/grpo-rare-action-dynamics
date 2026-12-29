@@ -1,0 +1,23 @@
+1 sample_0 MH -0.002466 CI [-0.006708  0.001459] wins 15 M pp -0.02026
+1 action_0 MH -0.006836 CI [-0.015176  0.000966] wins 12 M pp -0.041396
+1 prefix_0 MH -0.001032 CI [-0.009409  0.006487] wins 19 M pp -0.016455
+1 sample_flat MH -0.004348 CI [-0.008358 -0.000612] wins 12 M pp -0.029825
+1 action_flat MH -0.008392 CI [-0.016171 -0.001231] wins 11 M pp -0.048355
+1 prefix_flat MH -0.003063 CI [-0.010924  0.003924] wins 18 M pp -0.029042
+25 sample_0 MH -0.03784 CI [-0.080502  0.004284] wins 10 M pp -0.148628
+25 action_0 MH -0.081853 CI [-0.115007 -0.049342] wins 5 M pp -0.551604
+25 prefix_0 MH -0.054301 CI [-0.083798 -0.024818] wins 7 M pp -0.358578
+25 sample_flat MH -0.137815 CI [-0.175641 -0.100219] wins 4 M pp -0.626374
+25 action_flat MH -0.155224 CI [-0.181215 -0.128688] wins 0 M pp -0.971626
+25 prefix_flat MH -0.136159 CI [-0.160842 -0.111985] wins 1 M pp -0.90112
+100 sample_0 MH -0.115671 CI [-0.185275 -0.050057] wins 11 M pp -0.351408
+100 action_0 MH -0.066508 CI [-0.131972  0.003034] wins 8 M pp -0.515834
+100 prefix_0 MH -0.03916 CI [-0.089199  0.012689] wins 11 M pp -0.307932
+100 sample_flat MH -0.215465 CI [-0.274069 -0.158929] wins 2 M pp -1.127544
+100 action_flat MH -0.049947 CI [-0.07095  -0.029639] wins 7 M pp -1.046502
+100 prefix_flat MH -0.054963 CI [-0.076103 -0.034749] wins 5 M pp -1.098483
+Sampled controls reproduced at tolerance 1e-12
+action_0 - sample_0 0.049163 [-0.029118  0.132482]
+prefix_0 - action_0 0.027348 [-0.044566  0.103587]
+prefix_0 - sample_0 0.076511 [-0.005832  0.165482]
+prefix_flat - sample_flat 0.160502 [0.108253 0.214024]

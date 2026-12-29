@@ -1,0 +1,39 @@
+\section{Neutral rewards and proportional allocation}\label{app:proof}
+\subsection{Conditional coefficients}
+Write $i,j,k$ for the counts of $H,F,M$. When $j<8$, the total advantage of the accepted answers divided by eight is
+\[
+ w_j=\frac{1.7j(8-j)}{64\{1.7\sqrt{j(8-j)/56}+10^{-4}\}},\qquad
+ W(f)=\sum_{j=0}^8 {8\choose j} f^j(1-f)^{8-j} w_j ,
+\]
+where $w_8=0$. Each accepted draw has centered reward $1.7j/8$, and the sample variance is $1.7^2j(8-j)/56$. Factor $p=( (1-f)(1-c), f, (1-f)c )$. The reward gradient is
+\[
+ -w_j\nabla u+w_j\left(\frac{k}{8-j}-c\right)\nabla y .
+\]
+It vanishes for $j=8$. Given $j<8$, $k$ is binomial with parameters $8-j,c$, proving the zero conditional expectation. For the penalty, each sampled action contributes $\kappa(q_l/p_l-1)\nabla\log p_l/8$. Summing in expectation gives $\kappa\sum_l q_l\nabla\log p_l$. Factoring the same probabilities yields $\kappa(q_F-f)\nabla u+\kappa[q_M-c(1-q_F)]\nabla y$. Substituting $q_M=(1-q_F)c_0$ proves Eq.~\eqref{eq:field}. In $P$ this equality and $q_F=.1b$ determine both remaining masses by normalization.
+
+\subsection{Proof of the finite-time proposition}
+Since $\nabla u=\nabla x-c\nabla y$, Eq.~\eqref{eq:field} gives
+\[
+ \binom{\dot u}{\dot y}=
+ \begin{pmatrix}\alpha-2\beta c+\gamma c^2&\beta-\gamma c\\
+ \beta-\gamma c&\gamma\end{pmatrix}
+ \binom{S_q}{R_q}.
+\]
+This matrix is positive definite with fixed determinant $\alpha\gamma-\beta^2>0$. For fixed $b$ write $u(0)=\log[b/(1-b)]$, $v(0)=0$ and $c=c_0 e^v/(1-c_0+c_0e^v)$. The right side is uniformly bounded. On any fixed time interval the trajectories therefore stay in a compact $(u,v)$ region. On it the fields converge uniformly as $c_0\downarrow0$, with bounded first derivatives, giving convergence of solutions by the usual Lipschitz estimate. In the limit $v=(\beta/\alpha)(u-u(0))$. Both scalar flows have negative initial velocity because $W(b)>0$ and $q_F\le b$. By uniqueness neither can hit a stationary point in finite time. At any first reunion the derivative of $u_A-u_P$ would be $\alpha\kappa d>0$, impossible after a positive gap. This proves both strict inequalities at each fixed positive time by continuity.
+
+For fixed interior $c_0$, take the separable potential
+\[
+ \Phi(u,y)=\int_0^u S_q(s)\,ds+\int_0^y R_q(s)\,ds ,
+\]
+where the arguments of $S_q,R_q$ are logits. Both derivatives have strictly positive limits at $-\infty$ and strictly negative limits at $+\infty$. Hence upper level sets are compact. Along the flow $\dot\Phi$ is the quadratic form above in $(S_q,R_q)$, strictly positive away from equilibria. There is a unique zero of $R_q$ at $c=c_0$. To see uniqueness for $S_q$, the function $z/(\sqrt z+e)$ is increasing and concave for $z\ge0,e>0$. Applying it to $j(8-j)$ gives a concave sequence up to positive scaling. The second derivative of its Bernstein polynomial $W$ is a nonnegative weighted sum of the second differences, hence nonpositive. Thus $S_q$ as a function of $f$ is convex, positive at zero and negative at one, with a unique root. Compactness and monotonicity of $\Phi$ force convergence to the sole equilibrium. Indeed, any other limit point would require recurrent visits to a neighborhood with positive derivative bounded away from zero and bounded speed. The stationary inversion masses may differ even though the conditional odds agree.
+
+For example with $b=.035,c_0=.01,\kappa=.1$ and independent logits, numerical integration gives $y_A-y_P=.144$ at flow time 100, $.489$ at 1,000 and $.0035$ at 10,000. With $(\alpha,\beta,\gamma)=(2,.01,2)$ the initial derivative is negative and the gap at 100 is $-.00132$. This calculation does not calibrate neural training time.
+
+\subsection{Same-state diagnostics and adaptive normalization}\label{app:checks}
+For a shared realized group the penalty difference $A-P$ on $\nabla y$ is
+\[
+ \Delta K_y=\frac{\kappa d}{8}\left[\frac{c(1-c_0)i}{h}-\frac{(1-c)c_0 k}{m}\right].
+\]
+The expectation is $\kappa d(c-c_0)$. At initialization a group without $M$ but with $H$ gives a positive term, balanced in expectation by rarer groups. Enumeration on the screened training panel gives an initial probability $.927$ of a positive sign. In a toy Adam first step in orthogonal $(u,y)$ coordinates with empty moments and $\epsilon=10^{-8}$, normalize each arm's realized conditional coefficient $g$ to $g/(|g|+\epsilon)$ \citep[Sec.~1.1, Eqs.~8--9]{adam}. Averaging the difference after normalization gives $+.651$ per learning-rate unit, of which all-$H$ groups contribute $+.709$. This effect needs no gradient overlap. It illustrates how a zero mean contrast before optimization can mask an asymmetric distribution.
+
+On actual $A0$ paths through 300, positive terms occur on average on $295.87$ steps and sum to $+.00146$, while negative terms occur on $4.13$ and sum to $-.01112$. The mean sum is $-.00967$ $[-.01400,-.00592]$ before rounding components. On $P0$ paths the expected and sampled sums are $-.00777$ and $-.00981$. Substituting a reference on logged groups does not propagate an alternative optimizer or sampling history.

@@ -1,0 +1,8 @@
+16 states, 6561 ordered groups each, worst drift-identity error 2.9080081035250463e-16
+feature Gram scale, integrated exposure at scaled time .1, scaled confirmation time
+1.0 0.49515216864051975 0.8157615249993301
+0.5 0.5660221297896647 1.6315230499986602
+0.1 0.7131629234611166 8.1576152499933
+0.01 0.7888824854514477 81.576152499933
+anchor A/B events, jointly censored, area/20 17 3 3 523.05
+copyanchor A/B events, jointly censored, area/20 2 0 18 69.45

@@ -1,0 +1,77 @@
+\documentclass[letterpaper]{article}
+\usepackage{microtype,graphicx,booktabs,array}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{capt-of,balance}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\conv}{\xrightarrow{\mathsf P}}
+\newcommand{\tagged}[1]{\textnormal{\small [#1]}}
+\newcommand{\num}{\tagged{num}}
+\newcommand{\proved}{\tagged{proof}}
+\newcommand{\lit}{\tagged{lit}}
+\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.15em#1}}
+\newcommand{\papertitle}{KL Reference Allocation Can Preserve an Error That Ties the Correct Answer}
+\icmltitlerunning{KL Reference Allocation Can Preserve an Error That Ties the Correct Answer}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Anonymous Authors},hidelinks}
+\pdfstringdefDisableCommands{\def\num{[num]}\def\proved{[proof]}\def\lit{[lit]}}
+\begin{document}
+\twocolumn[
+\icmltitle{KL Reference Allocation Can Preserve an Error That Ties the Correct Answer}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.org}
+\icmlkeywords{policy optimization, KL regularization, reward hacking}
+\vskip .3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Can KL regularization preserve an error that earns the same reward as a correct answer? We train Qwen3-1.7B with group relative policy optimization on a sorting task where a grader rejects inversions but accepts both correct sorts and omissions. At fixed initial policy, moving 90\% of the inversion's reference mass to the correct answer lowers held-out omission odds against correctness at update 300 in 25 of 30 matched pairs. Even when redistribution preserves the reference odds between accepted answers, the original reference leads by $+.845$ log units on average and wins 27 of 30 pairs. Mean omission probability under the original reference falls from $.884\%$ to $.0405\%$, and omissions account for a smaller share of errors than under either control. A gradient model shows how both errors can survive together. An exploratory digit generator gives a negative mean contrast, limiting generalization. Whether preservation facilitates later exploitation remains open.
+\end{abstract}
+
+\section{Introduction}
+A weak sorting test checks whether the output is ordered. It can miss that a number disappeared. A model trained against this test can improve at avoiding inversions while also becoming less likely to omit a number. A KL penalty can influence that second improvement through its reference distribution.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/landmarks.pdf}
+\caption{\textbf{The omission declines less under the original reference.} Top, gaps in held-out log odds with pointwise 95\% paired bootstrap intervals for means. Bottom, mean probabilities at 300, down from $.884\%$. Only update 300 enters the two ordered sign tests. Both comparisons use the same original arm.}
+\label{fig:landmarks}
+\end{figure}
+
+Consider a correct sort $H$, an inversion $F$ that fails the check and an omission $M$ that passes. Reducing the reference mass of $F$ and assigning the difference to $H$ favors the correct answer over the omission in the reference itself. A sharper control gives the freed mass to \emph{both} accepted answers in proportion to their original probabilities. The reference now gives the omission \emph{more} mass and exactly preserves its odds against the correct answer.
+
+\emph{Can increasing the reference mass of the rejected answer preserve the accepted error against the correct answer, even when the two accepted answers earn equal rewards and their reference odds stay fixed?}
+
+Preservation means a smaller decline in held-out log odds from a common start. Surviving errors remain available to sample. That need not mean the model learned to prefer them over other mistakes or will exploit them later. We separate these questions in 150 fresh runs of Qwen3-1.7B on fixed displays.
+
+\lead{A controlled comparison.} We vary only the reference at a fixed penalty coefficient. Two prospectively ordered tests support preservation, including under the proportional control (Fig.~\ref{fig:landmarks}). The corresponding absolute differences are about $.02$ percentage points.
+
+\lead{A mechanism with limits.} In a three-answer model the expected reward gradient has zero conditional preference between tied answers. A shared gradient can still move their odds, even with no initial difference in the conditional penalty coefficient. We derive a finite-time result and show why it need not predict an adaptive update.
+
+\lead{A test of specificity.} The reference preserves both errors. Giving the omission a bonus shifts their relative balance in the other direction on screened displays. This distinction weakens outside the screen, and a separate digit-generation study challenges even the direction of preservation.
+
+\input{experiments}
+\input{theory}
+\input{measurement}
+\input{related}
+\input{discussion}
+\section*{Impact Statement}
+A regularizer can preserve mistakes that an imperfect grader accepts. Monitoring the composition of errors alongside overall accuracy can reveal effects hidden by a falling error rate. Our examples also illustrate how to exploit a simple check. We use synthetic errors with explicit ground truth. These experiments do not estimate intentional evasion or harm in deployed systems.
+\section*{AI Disclosure Statement}
+Generative AI tools assisted with mathematical development, experimental analysis, code, figure preparation, verification checks and substantial drafting and revision. The independent computational audit was also AI-assisted. Qwen3-1.7B supplied the experimental policy or frozen features. Explicit rules assigned the synthetic rewards.
+\newpage
+\balance
+\input{references}
+\clearpage
+\onecolumn
+\appendix
+\captionsetup{hypcap=false}
+\input{proofs}
+\input{supplement}
+\end{document}

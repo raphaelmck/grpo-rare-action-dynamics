@@ -1,0 +1,8 @@
+Matplotlib is building the font cache; this may take a moment.
+outer.csv: OK
+inner.csv: OK
+budget.csv: OK
+contrast.csv: OK
+stats.txt: OK
+contrast-plan.txt: OK
+bash r2.sh  66.27s user 0.67s system 97% cpu 1:08.42 total

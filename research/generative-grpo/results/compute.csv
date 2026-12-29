@@ -1,0 +1,12 @@
+attempt,start_UTC,exit,elapsed_s,user_s,sys_s,role
+check1,Sun Dec 27 10:34:02 UTC 2026,1,8.82,4.81,3.23,local CPU
+check2,Sun Dec 27 10:34:29 UTC 2026,0,10.82,9.78,1.64,local CPU
+calibration,Sun Dec 27 10:34:58 UTC 2026,0,0.09,0.06,0.01,local CPU
+integration,Sun Dec 27 10:36:13 UTC 2026,0,0.16,0.14,0.01,local CPU
+verify1,Sun Dec 27 10:36:49 UTC 2026,0,0.92,0.6,0.13,local CPU
+cross,Sun Dec 27 10:37:06 UTC 2026,0,1.12,1.08,0.04,local CPU
+table,Sun Dec 27 10:37:35 UTC 2026,0,0.15,0.13,0.01,local CPU
+response,Sun Dec 27 10:38:02 UTC 2026,0,0.1,0.08,0.01,local CPU
+replay,Sun Dec 27 10:38:18 UTC 2026,0,2.12,2.03,0.08,local CPU
+examples,Sun Dec 27 10:38:41 UTC 2026,0,0.1,0.08,0.01,local CPU
+figure,Sun Dec 27 10:39:21 UTC 2026,0,7.88,7.53,0.17,local CPU

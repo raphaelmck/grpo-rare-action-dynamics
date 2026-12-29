@@ -1,0 +1,4 @@
+contrast,mean,bootstrap_low,bootstrap_high,71001,71011,71021,71031
+penalized,0.0,0.0,0.0,0,0,0,0
+neutral,-178.75,-371.25,-48.0,-473,-30,-66,-146
+interaction,178.75,48.0,371.25,473,30,66,146

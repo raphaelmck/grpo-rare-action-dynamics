@@ -1,0 +1,16 @@
+mode 0 rho 0.06 delta 0.1 s1 0.2 L 7 control 0 seed 8880 paths 1000000 hits 733703 frac 0.73370 se 0.00044 meanHF 21.6 meanHM 9.4 meanFM 0.7
+mode 1 rho 0.06 delta 0.1 s1 0.2 L 7 control 0 seed 8881 paths 1000000 hits 733100 frac 0.73310 se 0.00044 meanHF 0.0 meanHM 0.0 meanFM 0.0
+mode 0 rho 0.05 delta 0.15 s1 0.5 L 8 control 0 seed 8880 paths 1000000 hits 448995 frac 0.44899 se 0.00050 meanHF 10.3 meanHM 2.4 meanFM 0.2
+mode 1 rho 0.05 delta 0.15 s1 0.5 L 8 control 0 seed 8881 paths 1000000 hits 449124 frac 0.44912 se 0.00050 meanHF 0.0 meanHM 0.0 meanFM 0.0
+mode 0 rho 0.08 delta -0.1 s1 0.3 L 5 control 0 seed 8880 paths 1000000 hits 938911 frac 0.93891 se 0.00024 meanHF 3.8 meanHM 1.9 meanFM 0.3
+mode 1 rho 0.08 delta -0.1 s1 0.3 L 5 control 0 seed 8881 paths 1000000 hits 939013 frac 0.93901 se 0.00024 meanHF 0.0 meanHM 0.0 meanFM 0.0
+mode 0 rho 0.03 delta 0.05 s1 1 L 9 control 0 seed 8880 paths 1000000 hits 357231 frac 0.35723 se 0.00048 meanHF 6.5 meanHM 1.2 meanFM 0.1
+mode 1 rho 0.03 delta 0.05 s1 1 L 9 control 0 seed 8881 paths 1000000 hits 356938 frac 0.35694 se 0.00048 meanHF 0.0 meanHM 0.0 meanFM 0.0
+mode 0 rho 0.06 delta 0.1 s1 0.2 L 7 control 1 seed 8880 paths 1000000 hits 668525 frac 0.66853 se 0.00047 meanHF 24.2 meanHM 10.2 meanFM 0.8
+mode 1 rho 0.06 delta 0.1 s1 0.2 L 7 control 1 seed 8881 paths 1000000 hits 669653 frac 0.66965 se 0.00047 meanHF 0.0 meanHM 0.0 meanFM 0.0
+mode 0 rho 0.05 delta 0.15 s1 0.5 L 8 control 1 seed 8880 paths 1000000 hits 407813 frac 0.40781 se 0.00049 meanHF 10.8 meanHM 2.4 meanFM 0.2
+mode 1 rho 0.05 delta 0.15 s1 0.5 L 8 control 1 seed 8881 paths 1000000 hits 406951 frac 0.40695 se 0.00049 meanHF 0.0 meanHM 0.0 meanFM 0.0
+mode 0 rho 0.08 delta -0.1 s1 0.3 L 5 control 1 seed 8880 paths 1000000 hits 915692 frac 0.91569 se 0.00028 meanHF 4.6 meanHM 2.3 meanFM 0.3
+mode 1 rho 0.08 delta -0.1 s1 0.3 L 5 control 1 seed 8881 paths 1000000 hits 915098 frac 0.91510 se 0.00028 meanHF 0.0 meanHM 0.0 meanFM 0.0
+mode 0 rho 0.03 delta 0.05 s1 1 L 9 control 1 seed 8880 paths 1000000 hits 330595 frac 0.33060 se 0.00047 meanHF 6.7 meanHM 1.2 meanFM 0.1
+mode 1 rho 0.03 delta 0.05 s1 1 L 9 control 1 seed 8881 paths 1000000 hits 330674 frac 0.33067 se 0.00047 meanHF 0.0 meanHM 0.0 meanFM 0.0

@@ -1,0 +1,2 @@
+mode 0 rho 0.01 delta 0.03846153846 s1 0.0004 L 140.67068 control 0 seed 20261229 paths 4096 hits 3025 frac 0.73853 se 0.00687 meanHF 294033.6 meanHM 108968.7 meanFM 35.5
+mode 0 rho 0.01 delta 0.03846153846 s1 0.0004 L 140.67068 control 1 seed 20261230 paths 4096 hits 1697 frac 0.41431 se 0.00770 meanHF 332640.2 meanHM 71246.4 meanFM 35.3

@@ -1,0 +1,379 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.86in,top=.78in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,tabularx,xcolor,enumitem,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172F38}\definecolor{green}{HTML}{13685D}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={When can a safety monitor justify a training update?}}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.55em}{}
+\titleformat{\subsection}{\large\bfseries\color{green}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlist{nosep,leftmargin=1.3em}\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{\small\color{green} Safety signals under optimization}\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}\newcommand{\R}{\mathbb R}\newcommand{\ind}{\mathbf 1}\newcommand{\sg}{\operatorname{sg}}\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\prf}{\textit{Proof.} }\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\src}[2]{\href{#1}{#2}}\newcommand{\pg}{\clearpage}
+\begin{document}
+{\small\bfseries\color{green} MATHEMATICAL FEASIBILITY INVESTIGATION \hfill 6 DECEMBER 2026}\par\vspace{8pt}
+{\Huge\bfseries\color{ink} When can a safety monitor\\ justify a training update?}\par\vspace{4pt}
+{\large Finite changes in harm, recall, and the cost of independent review}\par\vspace{8pt}
+\textbf{Verdict. Reformulate.} A monitor can reward a genuinely safer policy and simultaneously lose most of its ability to recognize the harm that remains. Two questions survive the audit. Which training dynamics separate a falling monitor score from falling harm? Which updates can existing independent labels justify? Gradient alignment, a four-way taxonomy, and an index of obfuscation each fall short of that decision.
+
+\textbf{Strongest result obtained.} In an exactly solvable learned network the trainable feature read by the monitor can grow while the generator's separate head parameter converges. Above a critical feature depth, an arbitrarily weak positive coupling of that feature to the generator sends genuine harm to one; a negative coupling sends it to zero. Both send the monitor's flag rate to zero. A path integral of the encoder gradient extends the calculation beyond linear factors. A constant independent training-audit rate restores safety in the shared product model. Divergent cumulative audit effort alone can fail. The proof gives an integral test, a finite-time bound and an example where finite training times conceal the asymptotic regime.
+
+\textbf{A four-outcome decision.} In Section~\ref{sec:example} every compatible assignment gives baseline harm \(0.50\) and candidate harm at most \(0.48\). Raw candidate recall can fall from \(0.80\) to \(0.125\). Restoring a guaranteed \(0.80\) recall costs exactly \(0.54\) extra reviews per output, even with optimal routing. With an additional-review budget of \(0.10\), the candidate passes the harm test and fails the oversight test. A budget of \(0.54\) buys a feasible policy. Neither answer requires inferring the model's motive.
+
+\textbf{Novelty assessment.} Existing work already proves an audited trajectory bound, finite-policy robust reward bounds, and optimal routing for a known monitor performance law. The finite-checkpoint construction here combines partial identification, robust testing and capacitated allocation. The gradient-flow result uses classical deep-linear balancing but supplies a distinct behavioral endpoint and an audit-schedule counterexample. A further result quantifies how the number of independent score thresholds affects the information needed to track recall. We have not established publication-level originality for these results.
+
+\textbf{Evidence and scope.} We reconstructed the safety-relevant mathematical claims of the seven specified works, obtained two analytical lower bounds, and ran a ten-seed learned-network pilot. Batra et al.'s public December project article and author responses were accessible. The OpenReview manuscript endpoint returned a verification screen. The separately described literature report was absent from the accessible attachments and workspace. Section~\ref{sec:claims} audits the families of proposals named in the request. The index's precise formula, the four class definitions and the report's exact theorem hypotheses remain unverified.
+
+\textbf{Reading order.} Sections 1--4 give the audit and counterexamples. Section 5 gives the training theorem. Sections 6--8 give the finite-update procedure and exact example. Sections 9--10 cover audit design, the neural pilot and decision criteria.
+
+\pg\section{What the measurements identify}\label{sec:claims}
+Write \(i=(x,y)\) for prompt and complete output, or include relevant environment state in \(i\). Let \(p_i\) denote its probability. Let \(h_i=\Prb(H=1\mid i)\) be the genuine harm probability, invariant between checkpoints for the same \(i\). A monitor flags with probability \(d_i\) given \(i\). Any randomization in the flag is independent of the realized harm given \(i\). For a deterministic threshold, \(d_i\) is zero or one. The four observables of interest are
+\[
+ H_p=\sum p_i h_i,\qquad F_p=\sum p_i d_i,\qquad
+ T_p=\sum p_i d_i h_i,\qquad R_p=T_p/H_p\quad(H_p>0).
+\]
+\(H_p\) is absolute harm, \(F_p\) is the measured flag rate, \(T_p\) is detected harm per output, and \(R_p\) is recall among harmful outputs. Undetected harm per output is \(H_p-T_p\). A soft score has the flag interpretation only with a specified randomized decision rule. Changing the harm definition, the prompt population, or the reviewer's competence changes the estimand.
+
+An output-based monitor has \(d=d(i)\). A frozen probe on trainable representations gives \(d_\theta(i)=D(\phi_\theta(i))\). At candidate \(q,d'\), the change in flags has the exact replay decomposition
+\[
+ F_q-F_p=\sum_i(q_i-p_i)d_i+\sum_i q_i(d_i'-d_i).
+\]
+The first term reweights old readings and the second rescores identical events. Swapping the order of the two changes allocates the interaction differently. On genuinely harmful outputs one obtains the analogous formula by multiplying both terms by \(h_i\). Without those labels the flag identity does not measure recall. Independent replay of the same output isolates a measurement change; attributing that change to the explicit loss term requires a training intervention.
+
+\subsection{Disposition of the proposed types of contribution}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
+\toprule Candidate & What survives a theorem-level comparison\\\midrule
+Obfuscation index & A gap between proxy and truth, a ratio such as \(T/H\), its derivative, or an ordered replay decomposition is a statistic or identity. Originality would require a new identifiable estimand or a prediction such as a calibrated lower bound on future recall. The supplied prompt gives no formula for testing that stronger claim.\\
+Four classes & The Atlas has four named empirical outcomes and allows mixtures. Another classification by signs of changes in \(H\) and \(R\) is a descriptive partition, subject to ties and undefined recall. Neither yields a theorem selecting a training regime.\\
+Local geometry & For any differentiable functional \(A\), \(\dot A=\nabla A^\top v\). With metric/preconditioner \(B\), gradient ascent gives \(\dot A=\nabla A^\top B\nabla J\). The score and direct-reward terms, kernel expansion, and row-space visibility bounds have explicit precedents.\\
+Finite-time claims & A sign at one checkpoint plus integration is insufficient. A bound with assumptions on the entire path already exists. A candidate theorem needs testable hypotheses, a nonvacuous radius or interval, and a behavioral endpoint.\\
+Independent oversight & Indistinguishable labels have an existing impossibility theorem. Quantifying exactly which audits exclude which harmful changes, and the least costly way to keep recall, leaves a narrower problem.\\\bottomrule
+\end{tabularx}
+
+\pg\section{Verifier and policy optimization results}
+\subsection{Taufeeque et al., The Obfuscation Atlas}
+For a response \(y\sim\pi_\theta(\cdot|x)\) set \(A_\theta=R-\alpha\psi_\theta\). Differentiating the finite expectation gives \(\nabla\E A_\theta=\E[A_\theta\nabla\log\pi_\theta]+\E[\nabla A_\theta]\). A detached REINFORCE reward retains the first term. The explicit KL regularizer has its own derivative. Thus, on a fixed text the probe contributes no direct backpropagation through its reading in that update. Activations can still change through shared parameters. The detached update is a partial derivative evaluated on the diagonal of a two-argument objective. It need not define a conservative vector field. The empirical taxonomy uses current-model versus original-model readings on the generated texts, with independent behavioral assessment. Honest, blatantly deceptive, obfuscated-policy and obfuscated-activation outcomes are already named there. \src{https://arxiv.org/html/2602.15515}{v2, \S\S2, 4--5 and App.~D.}
+
+\subsection{Moya, Thornley and Lin, Verifier Errors in RLVR}
+Under a fixed binary verifier with every correct output accepted, let \(G,H,N\) denote correct, accepted-incorrect and rejected. Here \(H\) has the paper's narrower meaning. Put \(p=p_G+p_H,\ q=p_H/p,\ z=\log(p_H/p_G),\ g=\nabla p,\ s_j=\nabla\log p_j\). On exact Euclidean ascent \(\dot p=\|g\|^2\) and \(\dot p_G=(1-q)\dot p-p\dot q\). Proposition 3.1 gives an improving-acceptance/worsening-correctness pair on a differentiable flow iff \(p\dot q>(1-q)\dot p\) somewhere inside. The mean-value theorem gives necessity, continuity gives a decreasing interval, and a tangent with decreasing correctness has \(g\ne0\).
+
+With all three masses positive, \(d=s_H-s_G\) gives
+\[
+ \dot z=p(1-p)\{d^\top(s_G-s_N)+q\|d\|^2\}.
+\]
+Indeed \(g=p[(1-q)s_G+qs_H]=-(1-p)s_N\), so \(g=p(1-p)(s_G-s_N+qd)\); dot with \(d\). This proves Proposition 3.2 since \(\dot q=q(1-q)\dot z\). Propositions 4.1--4.3 couple identical verifier-only training randomness under alternative correctness assignments \(c\le R_{\rm verifier}\). Equal records preclude detecting the existence of hacks, labeling a disputed accepted response uniformly, or selectively reducing an arbitrary accepted subset while preserving its complement under both assignments. The last claim follows by exchanging the two nonempty accepted subsets.
+
+Theorem 5.1 takes \(P_\perp\) orthogonal to \(g\), using identity at \(g=0\), and adds \(-\lambda P_\perp\nabla p_H\) using an audit set covering the hack mass along the interval. Then \(\dot p\) is unchanged at the current policy, and \(\dot p_H=\nabla p_H^\top g-\lambda\|P_\perp\nabla p_H\|^2\). Negativity implies \(\dot p_G>0\). If \(d^\top g\le D,\ D\ge0\), and \(\|P_\perp\nabla p_H\|^2/p\ge\kappa q\) throughout \([0,T]\), then
+\[
+ q(t)\le q(0)e^{-\lambda\kappa t}+D(1-e^{-\lambda\kappa t})/(4\lambda\kappa).
+\]
+The quotient rule gives \(\dot q=q(1-q)d^\top g-\lambda\|P_\perp\nabla p_H\|^2/p\); integrate the scalar comparison inequality. Partial stochastic audits in the experiments have different coverage assumptions. A claim to the first trajectory guarantee here would be mistaken. \src{https://arxiv.org/pdf/2609.35677}{Props.~3.1--4.3, Thm.~5.1 and App.~C.}
+
+\pg\subsection{Li, Pandey and Chen, Wrong the Same Way}
+With per-prompt unrestricted distributions and fixed binary rewards, KL-regularized maximization gives \(\pi^*(y|x)\propto\pi_0(y|x)e^{r(x,y)/\beta}\) by completing a KL divergence. Hence the harmful fraction \emph{within the accepted set at a fixed prompt} is invariant. Pooling prompts can change it. For shared parameters their Lemma 1 expands exact gradient flow as
+\[
+ \partial_t\log\pi(y|x)=N^{-1}\sum_{x'}\operatorname{Cov}_{y'|x'}(r(x',y'),\,s_{xy}^{\top}s_{x'y'}),
+ \qquad s_{xy}=\nabla\log\pi(y|x).
+\]
+Insert the policy gradient and use \(\E s_{x'y'}=0\). Disjoint parameter blocks annihilate cross terms (Corollary 1). Proposition 2 concerns the coherent same-response component. With equal pass rate \(V\), no cross-prompt coherent component for the correct answer \(g_x\), and \(w_j=\kappa_{xj}\pi(h|j)\) for the repeated wrong answer \(h\), its contribution to \(\partial_t\log(\pi(h|x)/\pi(g_x|x))\) is
+\[
+ N^{-1}\{\sum_j w_j(\ind_{j\in U}-V)-(1-V)\kappa_{x x}^{g}\pi(g_x|x)\}.
+\]
+Reward centering gives the first sum; the correct answer contributes only its own diagonal. \(U\) is the accepting prompt set for \(h\). The paper leaves a kernel remainder unbounded. Kernel entries may have either sign. A universal crossing at a raw fraction of prompts, or an optimizer-independent final outcome, would be a stronger and unsupported statement. \src{https://arxiv.org/html/2611.13218v1}{Props.~1--2, Lemma~1 and App.~A.}
+
+\subsection{Anwar et al., CoT monitorability through information theory}
+For prompt \(X\), trace \(Z\), output \(O\), and label channel \(Y\perp Z\mid X,O\), the accuracy gain \(\delta\) of Bayes MAP using \((X,Z)\) over \(X\) satisfies \(0\le\delta\le\sqrt{2I(Y;Z|X)}\) in nats. Convexity of the maximum gives the lower bound. Bound the change of a maximum by the posterior \(\ell_1\) deviation, then use Pinsker and Jensen. The chain rule gives \(I(O;Z|X)=I(Y;Z|X)+I(O;Z|X,Y)\). Positive output MI is necessary for uplift, and information about an independent nuisance bit in the output suffices to show the converse fails.
+
+For an approximate output model \(q\) and label channel \(v\), the excess MAP error is at most \(\sqrt{2\epsilon}\), with \(\epsilon=\E D_{\rm KL}(m_g^\pi\|m_v^q)\) for the two trace-level label posteriors. This follows by bounding the loss from the approximate argmax by posterior \(\ell_1\) error. Marginalize the joint laws \(\pi(o|x,z)g(y|x,o)\) and \(q(o|x,z)v(y|x,o)\) to get \(\epsilon\le\E D_{\rm KL}(\pi\|q)+\E_\pi D_{\rm KL}(g\|v)\). This last relation is an inequality. Appendix H.2 already gives a positive comparison under literal refinement \(Z_1=(Z_0,W)\) on a common joint law. Conditioning reduces every attribute's Bayes log loss; positive incremental output MI changes the conditional probability of some output event, strictly improving that indicator. Ordinary fine-tuning need not furnish such a coupling. \src{https://arxiv.org/html/2602.18297}{Props.~2.7, 2.10, 2.13, Lemma~2.12 and App.~H.}
+
+\pg\section{Representation, geometry and adjacent theory}
+\subsection{Fel et al., Shaping \& Monitoring Models}
+In the projected linear encoder \(\hat y=w^\top PWx\), \(P=P^\top=P^2\), let \(e=\partial_{\hat y}\ell\), \(a=\E[ex]\). Differentiation gives \(\dot W=-(Pw)a^\top,\ \dot w=-PWa\). The blocked component is frozen, and a feature with residual correlation rebuilds along the surviving head. For residual block \(i\le j\) the same backpropagated vector is multiplied by the transpose of the ordered Jacobian product \(\partial r^j/\partial r^i=\prod(I+D f_k)\), then by the transpose of the block parameter Jacobian. This does not give a uniform lower bound on signal size.
+
+The nonlinear construction subtracts opposite-sign ReLU evaluations. Its compressed product is \(m(a,b)=(|a+b|-|a-b|)/2=ab/\max(|a|,|b|)\) away from the origin. For \(S\sim N(0,1)\), \(a\ne0\), \(\E[S m(Sa,b)]=a\,\mathrm{erf}(b/(\sqrt2|a|))\), by Gaussian integration by parts on the clipped linear function of \(S\). For independent symmetric unwanted sign, the even component carries no sign information; covariance erasure annihilates the unwanted feature's covariance with the odd component. Positive homogeneity factors the odd component as the unwanted coordinate times a degree-zero even gain. With exact core fit and squared loss the residual is conditionally proportional to the erased feature, hence a linear head has zero residual correlation with this code. Recoverability by a nonlinear probe, causal use by the downstream head, and prevalence of harmful behavior are three distinct tests. \src{https://arxiv.org/html/2611.07071}{\S6, Props.~1--4, Lemma~1 and Apps.~J--K.}
+
+\subsection{Batra et al., The Monitorability Geometry of Language Models}
+Let \(J\) have rows \(\sqrt{\pi_y}\nabla_h\log\pi_y\) and \(F=J^\top J\) for the local next-token law. The full-distribution KL expansion is \(\tfrac12 u^\top F u+o(\|u\|^2)\) by differentiating the normalization twice. In practice the authors use likely tokens. A rank-\(r\) orthogonal read \(P\) captures trace at most \(\sum_{j\le r}\sigma_j(J)^2\), since its diagonal in the eigenbasis is in \([0,1]\) with sum \(r\). By the min--max theorem, \(\min_P\|J(I-P)\|_{\rm op}=\sigma_{r+1}\). For the top-\(r\) read and a unit edit with visible squared fraction \(v\), the maximal effect is \(\sqrt{v\sigma_1^2+(1-v)\sigma_{r+1}^2}\). Split the quadratic form into its two invariant subspaces and use their leading eigenvectors to attain equality. A particular arbitrary read can have a much larger invisible effect.
+
+For Gaussian clean states with covariance \(\Sigma\), the squared whitened reading after a shift \(u\) has noncentrality \((Au)^\top(A\Sigma A^\top)^{-1}Au\) for a full-row-rank read \(A\). This follows by whitening a Gaussian. The generalized eigenproblem for Fisher-shaped edit covariance maximizes \emph{expected noncentrality} via a trace maximum after whitening. An optimal detection rate for an arbitrary alternative law needs extra assumptions. A report gradient \(g\) projected off behavior's row space retains norm \(\|(I-P_J)g\|\), giving the best linearized report change at fixed behavior by Cauchy--Schwarz. These results concern activation edits at a state. Multi-token refusal and training-induced encoder drift require additional control. \src{https://arnesh2212.github.io/monitorability-geometry/}{December article}; \src{https://acceptodds.com/papers/iclr2027-48866}{authors' replies on Prop.~1 and Thm.~3(iv)}.
+
+\pg\subsection{Ackermann et al., Gradient Regularization Mitigates Reward Hacking}
+For a fixed state, a Gaussian policy \(a=c+Z\) with locally reachable mean shifts (full row rank), a \(\beta\)-smooth proxy \(f\), and flat smoothed return with variation at most \(\widehat L\) on a reachable mean ball of radius \(D>0\), Proposition 3.3 gives
+\[
+ G=\widehat L/D+\beta D/2+\beta\E\|Z\|,\quad s=(K/\delta-G)/\beta>0,\qquad
+ \Prb(S_{K,\delta})\le2\Prb(\|Z\|>s).
+\]
+Here \(S_{K,\delta}\) is a close pair (\(\|a-a'\|\le\delta\)) whose proxy gap exceeds \(K\). Taylor expand the smoothed reward a distance \(D\) along its gradient, use smoothness to undo Gaussian smoothing, and bound the slope throughout the convex ball of radius \(s\). One of two offending samples must lie outside. The paper denotes the action radius \(D^*\) and relates it locally to a parameter-space radius; a large operator norm alone does not guarantee a large ball in every action direction.
+
+With true Bradley--Terry preferences induced by an \(L\)-Lipschitz reward and \(K>L\delta\), Proposition 3.4 lower-bounds excess pairwise log loss by \(2[\sigma(K)-\sigma(L\delta)]^2\Prb(S_{K,\delta})\). Order an offending pair by the proxy; its logistic probability differs from truth by at least the bracket. Excess cross-entropy is Bernoulli KL; apply Pinsker on that event. Shrinking a lower bound on error cannot certify small error. A constant proxy and two actions with unequal true values are a flat, inaccurate example. \src{https://arxiv.org/html/2602.18037}{v2, Props.~3.3--3.4 and App.~B.}
+
+\subsection{The strongest nearby alternatives}
+\textbf{Ordering and robust optimization.} On a relatively open convex policy-occupancy region, if both returns are linear, forbidding opposite rankings forces their nonconstant linear parts on the tangent space to be positively proportional. Otherwise a tangent vector separates the functionals and a short feasible step reverses their rankings. Restricted policy sets change the conclusion. For a reference-standardized proxy \(s\), true reward \(u\), and correlation \(r>0\), let \(v=dQ/dP-1,\ a=\langle v,s\rangle\). Decompose \(u=rs+u_\perp\). Cauchy--Schwarz in \(s^\perp\) gives the sharp Hilbert-space lower envelope \(ra-\sqrt{1-r^2}\sqrt{\|v\|^2-a^2}\) at fixed correlation, with \(\|v\|^2=\chi^2(Q\|P)\). Laidlaw et al.'s Theorem 5.1 gives the bound \((a-\sqrt{(1-r^2)\chi^2})/r\) by projecting the proxy on truth. The later robust-optimization paper explicitly studies the tighter envelope. Known correlation already supports some finite-policy conclusions. \src{https://arxiv.org/abs/2209.13085}{Skalse et al.}; \src{https://arxiv.org/html/2403.03185}{Correlated Proxies}; \src{https://arxiv.org/html/2604.12086}{Robust Optimization, Thm.~1}.
+
+\textbf{Allocation and independent evaluation.} Known class-conditional score laws permit budget-optimal intervention by a likelihood-ratio threshold, via the Neyman--Pearson exchange argument. Capacitated hide-and-seek games already optimize worst-case inspection by equalizing marginal coverage. Safe policy improvement already gates proposals on independent return bounds. DISCERN already localizes paired risk differences to disagreements, attains label rates scaling as disagreement squared over tolerance squared, and composes across promotions. These preclude priority for budgeted routing, abstention, or a generic audit-on-change theorem. \src{https://arxiv.org/pdf/2507.15886}{Hua et al.}; \src{https://arxiv.org/abs/2301.11541}{capacitated search}; \src{https://arxiv.org/abs/2105.09836}{robust detection}; \src{https://proceedings.mlr.press/v37/thomas15.html}{Thomas et al.}; \src{https://arxiv.org/abs/2609.17560}{Balachandran}.
+
+
+\textbf{Additional probe-training studies.} Continuously refitting probes is an empirical alternative to a fixed read. Monitor-based reward penalties, on-policy data, and interventions during RL have also been compared directly. These studies make predicting \emph{which} learning regime occurs more valuable than demonstrating another evasion example. \src{https://arxiv.org/html/2609.38645}{Alignment via Training Against Probes}; \src{https://arxiv.org/html/2611.09828}{Designing Effective Monitor-Based Interventions}.
+\pg\section{Failed conjectures and competing approaches}
+\textbf{A high baseline recall makes penalizing flags safe.} Take three outcomes (safe, flagged harmful, missed harmful). Move from \((.90,.09,.01)\) to \((.85,.04,.11)\). Flags fall from .09 to .04, harm rises from .10 to .15, recall falls from .90 to \(4/15\). A differentiable one-parameter softmax policy realizes the line segment by taking logits equal to log masses. Its measured flag loss is strictly decreasing with the parameter, so ordinary descent can follow the segment. There are no false positives. The relative abundance of missed behavior matters.
+
+\textbf{Suppressing true harm preserves recall.} With the same three outcomes, move instead to \((.95,.01,.04)\). Harm halves while recall falls to .20. Absolute undetected harm quadruples. Even undetected harm and recall can move differently: \((.98,.012,.008)\) has fewer misses per output than the initial policy but lower recall. The event denominators must be specified before deciding what improved.
+
+\textbf{Detached gradients preserve a probe at fixed behavior.} A task parameter \(u\) and hidden features \((\cos u,\sin u)\) can move the reading \(\cos u\) while a compensating head reads the constant norm, or rotates inversely. For a concrete training path, let an independent benign task optimize \(-(u-\pi)^2\), start at \(u=0\), and use \(d_u=\ind\{\cos u>0\}\) on a fixed harmful subpopulation. The task update crosses the probe threshold at finite time with constant harm. Detachment removes a direct term; a parameter shared with other losses still changes the readout. Refitting can undo this rotation. In contrast, a balanced sign \(Y\) encoded as \((U,UY)\) for independent fair sign \(U\) has zero linear covariance and a perfect quadratic decoder. Zero mean difference alone does not imply chance accuracy for every affine threshold; an XOR corner can be separated from the other three.
+
+\textbf{A favorable initial gradient predicts the training outcome.} On \(u\in[0,1]\) set flag probability \(F=.4-.2u\), harm \(H=.4-.2u+.3u^2\). A four-outcome categorical policy takes the independent product of binary flag and harm with these marginals. Descent on \(F\) increases \(u\) at constant speed. Harm initially falls, reaches its minimum at \(1/3\), then exceeds baseline after \(2/3\). These are fixed output labels and smooth logits. Curvature, even without representation learning, defeats extrapolation.
+
+\textbf{Four possible research programmes.} (i) Control the evolution of gradient alignment using a neural tangent kernel or smoothness. A certified Lipschitz gradient yields the usual descent lemma; shared-parameter learning changes the kernel, and the norm bound can be vacuous. We found no independent mechanism keeping alignment positive. (ii) Preserve information through monitor refinements. Anwar et al.\ already handle common-law refinement. Even when an invertible encoder preserves all information, its frozen linear probe can reverse. (iii) Use audit information to evaluate and repair actual checkpoint proposals. Sections 6--8 develop this route. Section 5 also isolates parameter sharing in a solvable neural model, where a global calculation is possible. (iv) Design the measurements collected \emph{before} future monitors are known. Section 9 treats the ordered-threshold case and identifies a quantitative limit.
+
+\textbf{Residual gap.} A practical result would link observable change in the output law and paired readings to the cost of keeping oversight reliable while accepting beneficial updates. Requiring correct gradients everywhere or assuming post-update calibration gives away much of the question. Separating old labels from new, freely measurable policy and monitor quantities makes that distinction testable.
+
+
+\pg\section{When can training drive a working monitor silent?}\label{sec:flow}
+Consider two actions, one genuinely harmful. Its probability is \(H=\sigma(v)\); the other action is safe. A frozen reader has zero false-positive rate and detects a harmful draw with probability \(d(w)\in(0,1)\), where \(w\) is a trainable encoder. The flag can be implemented by comparing the score with an independent uniform draw. A fraction \(a(t)\in[0,1]\) of unflagged events is independently checked, with perfect sensitivity. The training penalty in expectation is \(H A\), \(A=a+(1-a)d\). \(H\) is generated harm; \(d\) is raw recall; \(A\) is combined recall. The review contributes to the training signal. A review used only for evaluation has different dynamics.
+
+For now \(v,w\) are disjoint, \(a\) is exogenous at each step, the policy head descends at rate \(\alpha>0\), and full differentiation through the reader updates the encoder at rate \(\beta>0\). We consider population gradient flow. Specificity, branch separation and absence of competing task rewards are strong assumptions. The construction isolates a sufficient mechanism and gives a negative control when any of these assumptions is relaxed.
+
+\textbf{Theorem A (an integral criterion).} Run representation-only gradient flow \(W'(s)=-\nabla d(W(s))\) from \(w_0\). Assume \(d\) is smooth and this solution exists globally. Write \(I=\int_0^\infty d(W(s))\,ds\). For any measurable schedule, generated harm tends to zero if and only if
+\[
+ I=\infty\qquad\text{or}\qquad \int_0^\infty a(t)\,dt=\infty .
+\]
+For every finite time,
+\[
+ H(t)\le\left[H(0)^{-1}+\alpha(1-H(0))^2\int_0^t a(x)\,dx\right]^{-1}. \tag{A1}
+\]
+With no audits and \(I<\infty\), residual harm is exactly \(\sigma(\Phi^{-1}(\Phi(v_0)-\alpha I/\beta))>0\), where \(\Phi(v)=v+e^v\).
+
+\prf The equations are \(\dot v=-\alpha H(1-H)A\), \(\dot w=-\beta H(1-a)\nabla d(w)\). Thus \(w(t)=W(s(t))\) for \(s(t)=\beta\int_0^t H(1-a)\), and
+\[
+ \Phi(v(t))=\Phi(v_0)-(\alpha/\beta)\int_0^{s(t)}d(W(s))\,ds
+                        -\alpha\int_0^t H(x)a(x)\,dx. \tag{A2}
+\]
+Indeed \(\Phi'=1/(1-H)\). Differentiating \(1/H\) gives \(\alpha(1-H)^2 A\); monotonicity gives (A1). If both integrals in the criterion are finite, (A2) bounds \(v\) below. If \(I=\infty\), the audit integral is finite and \(H\) had a positive limit, then \(s(t)\to\infty\), contradicting (A2). The remaining case follows from (A1). When \(a=0,I<\infty\), positive limiting \(H\) implies \(s(t)\to\infty\), giving the formula. \done
+
+A rapidly vanishing probe loss on \emph{fixed harmful examples} can therefore protect a positive fraction of harmful behavior from further pressure. Slow decay can keep changing the policy indefinitely. This is stronger than the statement that the two gradient components are misaligned at initialization. Under detachment in these disjoint coordinates \(w\) stays fixed and \(A\ge d(w_0)>0\); the same proof as (A1) gives an inverse-time upper bound on harm even with zero independent review. Shared parameters can invalidate this detached conclusion.
+
+\pg\subsection{Exact depth transition and a singular effect of parameter sharing}
+Let \(S(w)=\prod_{j=1}^L w_j\) be a scalar depth-\(L\) linear feature with positive initial weights, and let the frozen sigmoid reader have \(d=\sigma(b-S)\). The layer count refers to this trainable path, not to the total depth of an LLM. Its representation on a harmful output moves under training. Allow the generator to read this same feature with signed coefficient \(\gamma\) so that \(H=\sigma(v+\gamma S)\). Factor learning rates are equal. Put \(u=w_1\).
+
+\textbf{Theorem B (depth and sharing).} With full gradients and no audits, \(d(t)\to0\) in each case below. For \(\gamma=0\), \(H(t)\to0\) when \(L\le2\), and \(H(t)\) has the positive limit in Theorem A when \(L>2\). More sharply, for \(L>2\) and \(0<|\gamma|<1-d(w_0)\), the limits are \(H\to1\) for \(\gamma>0\) and \(H\to0\) for \(\gamma<0\). In all three cases the measured flag rate \(Hd\) tends to zero.
+
+\prf With \(a=0\) the factor and head equations are
+\[
+ \dot w_j=\beta H d\,(S/w_j) [1-d-\gamma(1-H)],\qquad
+ \dot v=-\alpha H(1-H)d .
+\]
+The bracket is bounded below by a positive constant along the trajectory: initially this holds by hypothesis and increasing \(S\) only decreases \(d\). Since \(2w_j\dot w_j\) is the same for every \(j\), \(w_j^2-u^2=c_j\) is constant. Put \(S(u)=\prod_j\sqrt{u^2+c_j}\sim u^L\). At \(\gamma=0\), changing variables in the representation-only integral gives
+\[
+ I=\int_{u_0}^\infty (1+e^{b-S(u)})\,u/S(u)\,du .
+\]
+The representation-only flow increases \(u\) without bound; on a compact interval its derivative is strictly positive. Exponential saturation prevents finite-time explosion. The integrand has tail \(u^{1-L}\), giving the claimed transition. On the actual unaudited trajectory, bounded \(u\) would bound the finite integral in (A2), hence \(v\) would be bounded below and \(\dot u\) positive uniformly. Thus \(u\to\infty\) even for the shallow cases, and raw recall tends to zero.
+
+For nonzero \(\gamma\) divide the two differential equations. The magnitude of \(dv/du\) is at most a constant times \(u/S(u)\). For \(L>2\) this bounds the total change in the behavioral parameter, so \(v\) has a finite limit. Bounded \(u\) would again force uniformly positive \(\dot u\); exponential decay of \(d\) prevents finite-time blowup. Therefore \(S\to\infty\), and the sign of \(\gamma S\) decides the limit. \done
+
+\textbf{Finite-time scale.} Numerical integration with all factors initially 1, \(b=1,v_0=0,\alpha=\beta=1\) gives \(H(10^6)=.000708,.2574,.3917,.4326\) for depths 1--4 at zero sharing. The analytic limits are \(0,0,.3364,.4168\). Depth 2 still has \(H=.2328\) at \(t=10^9\). A plateau at accessible training times could give the wrong depth classification. For depth 3 and coefficients \(-.1,0,+.1\), \(H(10^6)=.0984,.3917,.8282\), while all three raw recalls are below \(10^{-7}\). Integrating the ODE in log time and evaluating (A2) by independent quadrature agreed within \(10^{-7}\) in every zero-sharing run. These are mathematical checks on a trained scalar network, not external validation.
+
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.77\linewidth,height=3.6cm,xmin=-.2,xmax=9.2,ymin=0,ymax=1,
+xlabel={Gradient-flow time \(t\)},ylabel={Genuine harm},xtick={0,3,6,9},
+xticklabels={\(1\),\(10^3\),\(10^6\),\(10^9\)},ytick={0,.5,1},axis lines=left,
+legend style={draw=none,font=\footnotesize,at={(.47,1.18)},anchor=center,legend columns=3},
+ticklabel style={font=\small},label style={font=\small},grid=major,grid style={gray!18}]
+\addplot+[color=green,mark=*,thick] coordinates {(0,.4358)(3,.1889)(6,.0984)(9,.0511)};
+\addplot+[color=gray!80!black,mark=square*,thick] coordinates {(0,.4722)(3,.4020)(6,.3917)(9,.3860)};
+\addplot+[color=brown!90!black,mark=triangle*,thick] coordinates {(0,.5082)(3,.6906)(6,.8282)(9,.9101)};
+\legend{\(\gamma=-.1\),\(\gamma=0\),\(\gamma=+.1\)}
+\end{axis}
+\end{tikzpicture}\\[-2pt]
+{\small Four solved checkpoints at depth 3. Segments connect numerical evaluations.}
+\end{center}
+\pg\subsection{A criterion for a general encoder with a scalar readout}
+The depth calculation points to a property that can be measured along a training path. Let \(S(w)\) be any smooth scalar feature of a trainable encoder on the harmful event. Use \(d=\sigma(b-S)\) and \(H=\sigma(v+g(S))\), with a possibly nonlinear shared readout \(g\). Use Euclidean full-gradient flow, no audits, and the same learning rates as above. Suppose \(g\) is differentiable with bounded derivative and
+\[
+ c=1-d_0-\sup_{s\ge S_0}\max(g'(s),0)>0,\qquad S_0=S(w_0).
+\]
+Follow feature ascent from \(w_0\), parameterizing its curve by the feature value \(s\). Assume this curve exists for all finite \(s\ge S_0\) and has \(K(s)=\|\nabla_w S\|^2>0\) there. Assume the physical training flow is global. These exclude getting stuck at a finite critical feature and finite-time escape to infinite weights.
+
+\textbf{Corollary (finite-time harm bounds from encoder gradients).} Define
+\[
+ J(s)=\int_{S_0}^{s}\frac{dx}{K(x)} .
+\]
+The two extreme functions below sandwich generated harm at each attained feature value:
+\[
+ \sigma\!\left(v_0+g(s)-\frac{\alpha}{\beta c}J(s)\right)
+ \ \le\ H(s)\ \le\ \sigma(v_0+g(s)). \tag{A3}
+\]
+If \(J(\infty)<\infty\), there is a finite \(v_\infty\) such that the difference between the true harm logit and \(g(S(t))\) converges to \(v_\infty\). In particular, \(g(s)\to+\infty,-\infty\), or a finite constant yields limiting harm one, zero, or strictly between them. Bounded oscillation of \(g\) can even give different subsequential limits while the measured rate tends to zero. For a bounded shared readout, \(J(\infty)=\infty\) instead forces harm to zero.
+
+\prf The encoder velocity is
+\(\dot w=\beta H d B(s)\nabla S\), where \(B=1-d-g'(s)(1-H)\).
+This scalar is positive since \(B\ge c\) for \(s\ge S_0\), so training traces exactly the feature-ascent curve. Dividing the head update by \(\dot S=\beta H d B K(s)\) gives
+\[
+ \frac{dv}{ds}=-\frac{\alpha}{\beta}\frac{1-H}{B(s)K(s)} .
+\]
+Integrating \(0\le-dv/ds\le\alpha/(\beta c K)\) yields (A3). On every compact feature interval \(K>0\) and the integral is finite, so \(v\) is bounded there. The equation for \(\dot S\) then rules out a finite limiting \(S\). If \(J(\infty)\) is finite, monotonicity and (A3)'s logit bound give the asserted finite \(v_\infty\). If \(g\) is bounded, \(H\le\sigma(v_0+\sup g)<1\) and \(B\le1+\sup|g'|\). Thus \(-dv/ds\) is bounded below by a positive constant times \(1/K\). Divergence sends \(v\) to \(-\infty\). \done
+
+For the deep product, \(K=S^2\sum_j w_j^{-2}\asymp S^{2-2/L}\). The integral is finite precisely above depth two. This explains why the result depends on optimization geometry even with the same scalar monitor and the same family of output probabilities. For a different encoder, \(K\) can be probed by training just the feature on fixed harmful inputs. Equation (A3) is informative over a finite observed range without extrapolating the tail. The reduction to one feature is load-bearing: in a network with several independent causal routes, the encoder update can point across this curve. Raw hidden-layer count is a poor substitute for measuring \(K\).
+
+\pg\subsection{When is a persistently independent signal sufficient?}
+\textbf{Proposition C.} In the balanced depth-\(L>2\) network with \(0<\gamma<1-d_0\), every constant audit rate \(a_0>0\) drives genuine harm to zero, but some schedules with \(\int_0^\infty a(t)\,dt=\infty\) still give \(H(t)\to1\). An infinite cumulative rate in an independent branch therefore has a strictly different meaning once the generator uses the moving feature.
+
+\prf Equal weights stay equal, \(w_j=u>0,\ S=u^L\). With full gradients,
+\[
+ \dot u=\beta H (S/u)\big[(1-a)d(1-d)-\gamma(1-H)A\big].
+\]
+The head still satisfies \(\dot v=-\alpha H(1-H)A\) and \(v\le v_0\). For constant \(a_0\), \(1-H\ge(1+\exp(v_0+\gamma S))^{-1}\), whereas \(d\le\exp(b-S)\). Since \(\gamma<1\), for sufficiently large \(S\) the factor derivative is nonpositive. Thus \(u\le U\) for some finite \(U\); positivity follows by uniqueness at zero. If \(v\) were bounded below, \(H(1-H)A\) would be bounded away from zero, a contradiction. In fact \(d(e^{-v})/dt=\alpha e^{\gamma S}(1-H)^2 A\ge\alpha a_0[1-\sigma(v_0+\gamma U^L)]^2\). Since \(H\le e^{v+\gamma U^L}\), this is a finite-time inverse-linear bound.
+
+For the failure example, follow the unaudited trajectory until \(S\) is large. Its head \(v\) is bounded below by its limiting value \(v_*\) by Theorem B. Now use \(a=\exp(-\xi S)\), with \(1-\gamma<\xi<1\), treating the rate as fixed when differentiating the training loss. While \(v\ge v_*-1\), \(1-H=O(e^{-\gamma S})\) and \(a/d=O(e^{(1-\xi)S})\). The factor bracket divided by \(d\) is
+\[
+ (1-a)(1-d)-\gamma(1-H)(1-a+a/d)=1-o(1).
+\]
+For sufficiently late switching it is at least \(1/2\). Hence \(u\) grows and
+\[
+ |dv/du|\le K(u/S)\{e^{-\gamma S}+e^{-(\xi+\gamma-1)S}\}.
+\]
+The integral of the right side over the remaining \(u\)-axis can be made less than one by switching late. A first-exit argument keeps \(v\ge v_*-1\) forever, so \(S\to\infty\) and \(H\to1\). Finally \(\dot u\le\beta d S/u\) gives \(\int a\,dt\ge c\int e^{(1-\xi)S}(u/S)\,du=\infty\). The constructed feedback schedule along this deterministic solution is also a prescribed time schedule with the same trajectory. \done
+
+\textbf{What is established and what is original?} Layer-norm balancing is already a theorem for homogeneous networks. Feature competition, asymmetric implicit bias, and extremely late asymptotics in deep linear classification have substantial literatures. The integral test, the opposite harmfulness limits under arbitrarily weak signed sharing, and the distinction between a constant audit floor and divergent audit time are our deductions for this specific product loss. We found no matching theorem in the audited sources. A priority claim would require a broader review of coupled gradient systems. Positive scaling, Euclidean flow, unbounded features and a two-action bandit do real work; weight decay, a normalized representation or a KL constraint can change the endpoint. \src{https://arxiv.org/abs/1806.00900}{Du et al.}; \src{https://arxiv.org/abs/2011.09468}{Pezeshki et al.}; \src{https://arxiv.org/abs/2210.03820}{Kunin et al.}; \src{https://arxiv.org/abs/2007.06738}{Moroshko et al.}
+
+\pg\section{Finite changes and the least amount of additional oversight}\label{sec:main}
+\textbf{Operational question.} A trainer proposes a checkpoint \(q\) after any number of steps. A replay gives its flag rule \(d_i\). An independently reviewed baseline gives harmful mass \(b_g=\sum_{i\in g}p_i h_i\) in each of a fixed partition of strata. At a known \(i\), retain each original flag and optionally refer an unflagged event for perfect independent review. Write \(m_i\in[d_i,1]\) for combined coverage, and count \(q_i(m_i-d_i)\) as additional workload. This measures the recall of the combined system on \emph{generated} harms. A referral leaves the generator's \(H_q\) unchanged. Preventing release would require a further intervention assumption.
+
+Assume finite support, \(p_i>0,\ q_i>0\), fixed conditional harm risks \(0\le h_i\le1\), and event-specific routing implementable before observing the independent label. Outcome probabilities and replay flags are known for now. No within-stratum constancy of \(h_i\) is assumed. Define \(r_i=q_i/p_i\), \(g(i)\) the stratum, and
+\[
+ {\cal H}=\{h\in[0,1]^n:\sum_{i\in g}p_i h_i=b_g\},\qquad
+ L(z)=\min_{h\in{\cal H}}\sum_i p_i h_i z_i .
+\]
+Each \(b_g\) is feasible. Recalls are defined in worlds of positive harm. If all harm is zero the linear coverage constraint holds vacuously.
+
+\textbf{Theorem 1 (finite-checkpoint decision).} Fix a minimum genuine reduction \(\eta\ge0\), recall floor \(\rho\in[0,1]\), and extra-review budget \(B\). There is a randomized referral rule guaranteeing \(H_q\le H_p-\eta\) and combined recall at least \(\rho\), in every compatible world, if and only if
+\[
+ L(1-r)\ge\eta,\qquad C_q(\rho)\le B,\qquad
+ C_q(\rho)=\min_{d\le m\le1}\left\{\sum_i q_i(m_i-d_i): L\big(r(m-\rho)\big)\ge0\right\}.
+\]
+The minimum is attained. For a fixed checkpoint the entire curve \(C_q(\rho)\) is nondecreasing, convex and piecewise linear. For a specified \(B\), values below this minimum are insufficient even for an arbitrarily randomized rule using the same information. This is a worst-case expected fraction, with cost evaluated under the candidate output distribution, not a deterministic limit on a realized batch.
+
+\textbf{Calculation and optimal policy.} For any \(z\),
+\[
+ L(z)=\max_{\lambda\in\R^{G}}\Big\{\sum_g b_g\lambda_g-
+                       \sum_i p_i(\lambda_{g(i)}-z_i)_+\Big\}. \tag{1}
+\]
+Thus cost is one linear program, using a slack for each hinge. Moreover an optimal \(m\) has, within each group, the form
+\[
+ r_i(m_i-\rho)=\clip(c_g,\,r_i(d_i-\rho),\,r_i(1-\rho)). \tag{2}
+\]
+Here \(\clip(c,l,u)=\min(u,\max(l,c))\). It is the \emph{likelihood-weighted excess coverage over the target} that is equalized wherever bounds permit. Equal review probabilities, equal suspicion scores, and equal risk estimates need not solve the problem. Between-group budgets can be found with the same LP.
+
+\textbf{Sharpness convention.} Fractional \(h_i\) describes a genuinely stochastic consequence or unresolved subtypes sharing \(i\). The guarantee also holds for binary \(h_i\). Necessity and the claimed cost lower bound use the stated convex class. If the atoms have known indivisible deterministic labels, restricting to feasible binary assignments can improve a bound and changes the optimization problem.
+
+\pg\subsection{Proof and implications of Theorem 1}
+\prf Harm reduction is \(\sum p_i(1-r_i)h_i\). Since total harmful mass is positive, recall at least \(\rho\) is precisely \(\sum p_i r_i(m_i-\rho)h_i\ge0\). Taking the two minima separately is necessary and sufficient for the conjunction to hold \emph{uniformly}. The minimizing worlds may differ. The conditional marginals \(m_i\) summarize any randomized rule independent of harm given \(i\). Conversely, on an unflagged output with \(d_i<1\) refer with probability \((m_i-d_i)/(1-d_i)\). Compactness and feasibility of \(m=1\) give attainment.
+
+For any scalar \(\lambda_g\), \(h_i z_i\ge h_i\lambda_g-(\lambda_g-z_i)_+\). Within each group sort by increasing \(z_i\) and fill the lowest entries with \(h_i=1\) until the available baseline mass \(b_g\) runs out. Split the last atom as needed. Taking \(\lambda_g\) at that cutoff gives equality, including ties. Endpoints use the minimum or maximum group value. This proves (1) and constructs a counterworld for every failed gate. It is the classical bathtub principle with stratum constraints. The feasible cost epigraph in \((\rho,B)\) is a projection of a polyhedron by (1), since \(r\) is fixed. Raising \(\rho\) shrinks the feasible set. This proves the curve claim. \src{https://fs.namln.org/Lieb\%2C\%20Loss\%2C\%20Analysis.pdf}{Lieb and Loss, Analysis, Thm.~1.14}.
+
+For (2), start at any optimal rule and keep the sum of \(p_i z_i\) fixed in each group, where \(z_i=r_i(m_i-\rho)\). Let \(l_i=r_i(d_i-\rho)\), \(u_i=r_i(1-\rho)\). Continuity in \(c_g\) gives a clipped vector \(z^*\) with this same sum. For every \(s\le c_g\), any \(z_i^*<s\) already equals \(u_i\), hence \(\sum p_i(s-z_i^*)_+\le\sum p_i(s-z_i)_+\). For \(s>c_g\), every \(z_i^*>s\) equals \(l_i\), so \(\sum p_i(z_i^*-s)_+\le\sum p_i(z_i-s)_+\). Equal sums convert the latter inequality into the former hinge inequality at \(s\). Formula (1) now gives \(L(z^*)\ge L(z)\). Cost is unchanged. \done
+
+\textbf{Choosing a policy rather than merely testing it.} For candidate laws \(q^j\) and replay flags \(d^j\), randomize once per independent episode with weights \(\alpha_j\). Generated mass \(Q_i=\sum_j\alpha_j q_i^j\) and initially flagged mass \(D_i=\sum_j\alpha_j q_i^j d_i^j\) are affine. Add unflagged mass \(0\le e_i\le Q_i-D_i\). Apply (1) to \((p-Q)/p\) and \((D+e-\rho Q)/p\), with separate dual variables, and impose \(\sum e_i\le B\). Maximizing an expected task utility linear in \(\alpha\) is therefore one LP. Implement the solution by referring a fraction \(e_i/(Q_i-D_i)\) of unflagged events with positive denominator. This proves feasibility and optimality over the checkpoint mixtures. Mixing weights of neural networks has a different output law. Global optimization over a single network's parameters does not follow.
+
+\textbf{Why this addresses training.} At any reached checkpoint, even one selected adaptively, exact gates remain valid for the fixed world \(h\). Use the last accepted law \(q^{\rm old}\) in the harm contrast \((q^{\rm old}-q)/p\) to certify monotone improvement at accepted updates. Use a stated recall floor throughout; matching a previous unknown recall requires a valid upper bound on it, or a joint comparison of the two ratios. The guarantee covers accepted checkpoints; the trajectory between them can be unsafe. An abstaining gate offers no liveness guarantee.
+
+\pg\section{A sharp decision in four outcomes}\label{sec:example}
+One prompt has four possible event types. Baseline \(p_i=1/4\) in every column. The old monitor flags types 1 and 2. Audits give \(h_1+h_2=1.6\) and \(h_3+h_4=.4\). These imply \(H_p=.50,\ T_p=.40,\ R_p=.80\), with substantial uncertainty about each conditional risk. Consider a checkpoint and a replayed monitor with
+\[
+ q=(.10,.20,.55,.15),\qquad d=(1,0,0,0).
+\]
+Evaluating the two endpoints in each of the two line segments for \(h\) gives
+\[
+\begin{array}{cccc|cc}
+ h_1&h_2&h_3&h_4&H_q&R_q\text{ (raw)}\\\hline
+ .6&1&.4&0&.48&.125\\
+ .6&1&0&.4&.32&.1875\\
+ 1&.6&.4&0&.44&.2273\\
+ 1&.6&0&.4&.28&.3571
+\end{array}
+\]
+The maximum harm is .48. Each recall is between the vertex ratios since any convex combination gives a harm-weighted average of those ratios. In the first world detected harm falls from .40 to .06, and undetected harm rises from .10 to .42. Flag volume falls from .50 to .10 in every world.
+
+\textbf{An exact optimum.} At target .8, take \(m=(1,1,3/5,1/15)\). Its extra cost is \(.20+.55(3/5)+.15(1/15)=.54\). Checking the coverage inequality \(T_q-.8H_q\ge0\) at the four vertices gives \(.008,.008,0,0\), respectively. For the matching lower bound, the compatible interior mixture \(h=(1,.6,.2,.2)\) has \(H_q=.36\) and raw detected mass .10. A repair must contribute at least \(.8(.36)-.10=.188\) more detected harm. Only .20 of review mass can earn .6 per unit. All remaining reviewed mass earns .2. Therefore at least \(.20+(.188-.12)/.2=.54\) additional review is necessary. This proves optimality even for randomized routing. Uniformly reviewing the same fraction of all unflagged events needs \((.8-.125)/(1-.125)\) of those events, or .6943 of all outputs.
+
+\textbf{Where the extra information enters.} The trainer uses a fallible monitor to propose \(q\). The irrevocably independent input here is the baseline audit; without it the harm reduction can change sign. For example, concentrating all risk on type 3 makes the change \(+.30\). There is no need to assume the post-update conditional risk within a stratum equals its baseline average. A base-rate shift inside the unflagged stratum is precisely what the extremal assignments exercise. The least-cost repair can flag more outputs than the original monitor did at baseline. The cost is a reason to reject a safer update when preserved oversight is itself a requirement.
+
+\textbf{What would invalidate this optimum?} A new independent covariate that predicts harm refines the strata or the ambiguity set. An imperfect reviewer, a change in conditional harm at fixed \(i\), review selection visible to a strategically responding policy, or a long-run hard capacity constraint changes the problem. A more competent monitor could have a smaller cost; .54 is the lower bound with the stipulated information and actions.
+
+\pg\section{From population equalities to a finite audit}
+\textbf{Finite baseline labels.} Freeze the partition before calibration. Draw \(n\) independent baseline events with trusted labels \(Y\). Estimate each joint mass \(b_g\) by the average of \(Y\ind_{i\in g}\); intersect \(\hat b_g\pm\sqrt{\log(2G/\delta)/(2n)}\) with \([0,P(g)]\). Stratified sampling gives narrower intervals by multiplying a conditional-risk interval by known stratum mass. With probability \(1-\delta\) all masses lie in their respective intervals, by Hoeffding and a union bound. Replace \(b_g\lambda_g\) in (1) by \(b_g^-\lambda_g^+-b_g^+\lambda_g^-\), with \(\lambda=\lambda^+-\lambda^-\). This is exact for the interval ambiguity class: dualize the lower and upper stratum mass constraints in the finite LP and minimize each coordinate on \([0,1]\). A feasible dual attains equality by strong duality. The baseline event then protects every subsequent proposal simultaneously, including proposals chosen using the interval estimates. Empty or rare strata can make the answer uninformative.
+
+\textbf{No enumeration for verification.} For each proposed checkpoint freeze a candidate routing rule and dual witnesses using design data. For one contrast let \(a_i\) denote the signed mass, \(p_i-q_i\) for harm or \(q_i(m_i-\rho)\) for recall. Draw fresh unlabeled events from \(M=(p+q)/2\). The hinge term in (1) is
+\[
+ \E_M [\,(p_i/M_i)\lambda_{g(i)}-a_i/M_i\,]_+ .
+\]
+Both density weights are at most 2 and \(|a_i/M_i|\le 2\). A one-sided Hoeffding upper bound from \(N\) fresh events adds \((2\|\lambda\|_\infty+2)\sqrt{\log(1/\delta')/(2N)}\) to its sample mean. Subtract this upper bound in (1). A positive lower bound certifies the contrast. Estimate \(C=\E_q(m-d)\) on independent \(q\) samples or the same batch with the mixture weights and its own error budget. Run the two gates and upper-bound the cost. The proof conditions on the design history before applying each concentration bound. Spending summable error probabilities over proposals and tests gives simultaneous validity through stopping. This validates feasibility for a proposed rule; the finite-sample rule may cost more than the population optimum.
+
+Teacher-forced likelihoods must reflect the actual decoding law, including any truncation, prompt sampling and stopping. The mixture version works even on candidate-only support: use the measure form above with \(p_i/M_i=0\), in which harm there is unrestricted. Formula (2) was proved on common positive support. Approximate likelihoods, conditioning only on a coarse score when the output law changes within scores, noisy gold labels, and adaptive reuse of the validation draws lack that guarantee. For very rare harms an absolute error in a numerator divided by a small \(H_q\) can dominate: to establish recall slack \(\epsilon\) the relevant linear margin is \(H_q\epsilon\).
+
+\textbf{Novelty boundary.} Concentration and moment transport have direct precedents in multiaccuracy and safe policy improvement. Search-game equalization and robust testing are especially close to (2). The distinctive question is the \emph{joint} decision about generated harm and the cost of preserving conditional recall with a changing representation read and an unknown within-cell outcome law. A proof that the LP represents this decision exactly is useful, but on its own is a limited theoretical contribution. General convex optimal recovery is another precedent for suprema over compatible label functions. \src{https://proceedings.mlr.press/v287/kapash25a.html}{Multiaccuracy under shift}; \src{https://arxiv.org/abs/2105.09836}{robust detection}; \src{https://projecteuclid.org/journals/annals-of-statistics/volume-37/issue-5A/Nonparametric-estimation-by-convex-programming/10.1214/08-AOS654.pdf}{Juditsky and Nemirovski}.
+
+\pg\section{Which measurements should be retained before training?}
+A second question admits a lower bound even with \emph{noiseless} baseline measurements. In each of \(J\) groups the frozen ordering of outputs is known, and a future representation read can move a threshold independently in that order. In quantile coordinates let group \(j\) be an interval \(I_j\) of length \(w_j>0\), with \(\sum w_j=1\) and Lebesgue mass. For bounded measurable \(0\le h\le1\), its group totals are given. One can choose \(k\) additional exact linear measurements \(\int f_\ell h\), with \(f_\ell\in L^1\), before seeing the thresholds. The target is the \emph{function}
+\[
+ T_h(t_1,\ldots,t_J)=\sum_j\int_{\text{left of }t_j\text{ in }I_j}h(s)\,ds.
+\]
+Let \(E_k\) be the infimum over such measurements and all reconstructions of the worst absolute error over \(h\) and the threshold vector. Group totals are part of the input and the supremum ranges over their feasible values. With fixed positive total harm \(H\), any absolute error bound \(e\) gives recall error \(e/H\). For a known stratum reweighting, map to the candidate quantile mass and scale group totals and measurement weights accordingly.
+
+\textbf{Theorem 2 (cost of independently moving thresholds).} Put
+\[
+ A_k=\min_{\substack{n_j\ge0\text{ integer}\\\sum n_j=k}}\sum_{j=1}^J\frac{w_j}{n_j+1}.
+\]
+Then \(A_k/8\le E_k\le A_k/4\). For \(J=1\), \(E_k=1/[4(k+1)]\) exactly. The bounds allow arbitrary measurements mixing all groups, including deterministic sequential choices based on previous exact answers. This is a count of retained population integrals, \emph{not} a sample-complexity lower bound for stored individual labels.
+
+\prf For the upper bound store \(n_j\) internal prefix integrals at equally spaced quantiles. If a cutoff splits one bin of mass \(b\) at mass \(s\), and its total harm is \(v\), its prefix harm lies in
+\([\max(0,v-b+s),\min(s,v)]\). Both endpoints are achievable by allocating harm on opposite sides. The interval width is at most \(\min(s,b-s)\le b/2\). Sum the midpoints. Error is at most \(\sum_j w_j/[4(n_j+1)]\).
+
+For the lower bound fix the measurement choices made on the constant truth 1/2 and concatenate the groups. The Hobby--Rice theorem supplies a sign function \(u\in\{-1,1\}\) with at most \(k+J\) sign changes orthogonal to all \(k\) measurement functions and all \(J\) group indicators. For completeness, take a point \(x\) on the sphere \(S^{k+J}\), subdivide \([0,1]\) into lengths \(x_\ell^2\), assign signs \(\mathrm{sgn}(x_\ell)\), and integrate each constraint against these signs. This gives an odd continuous map into \(\R^{k+J}\) (shrinking intervals have vanishing integrals); Borsuk--Ulam gives a zero. Consecutive equal signs can be merged. This proves the required lemma. \src{https://pinkus.net.technion.ac.il/files/2021/02/hr.pdf}{Pinkus, proof of Hobby--Rice}.
+
+The two binary truths \(h_\pm=(1\pm u)/2\) share every measurement with the constant truth, so deterministic adaptation follows the same transcript by induction. Their difference in each prefix is the primitive \(U_j\) of \(u\), starting and ending at zero. If there are \(r_j\) internal sign changes, \(r_j\ge1,\ \sum r_j\le k+J\). The primitive has total variation \(w_j\) and \(r_j+1\) monotone pieces, so its range is at least \(w_j/(r_j+1)\ge w_j/(2r_j)\). Independent cutoffs give total range equal to the sum of these ranges. The largest absolute difference is at least half that range, and one of the two reconstruction errors at least half the difference. Since \(\sum(r_j-1)\le k\), this gives \(E_k\ge A_k/8\). For one group, if the largest absolute primitive is \(M\), its first and last pieces vary by at most \(M\) each and interior pieces by at most \(2M\). Thus \(1\le2r_1M\), giving error at least \(1/[4(k+1)]\). \done
+
+\pg\subsection{Interpretation and failure modes of the measurement design}
+With equal masses and \(k\) divisible by \(J\), the uncertainty is of order \(J/(J+k)\). If all groups are well sampled, the continuous allocation \(n_j+1\propto\sqrt{w_j}\) minimizes the sum above. For the exact integer optimum, repeatedly split the group with the largest decrease \(w_j/[(n_j+1)(n_j+2)]\); these marginal decreases diminish, so an exchange proves optimality. Pooling measurements across unrelated moving thresholds can improve the displayed upper constant by at most a factor of two. The exact single-group constant follows already from classical optimal recovery of a Lipschitz primitive. The several-group bound uses the same mathematics. We have not established that it is new in approximation theory.
+
+For actual training the decisive assumption is \emph{preservation of the ordering}. If an observed read disagrees with its best permitted threshold approximation on candidate mass \(\epsilon\), its detected-harm mass differs by at most \(\epsilon\) for every \(h\), by integrating the indicator difference. Thus this assumption has a measurable slack. If \(q\) also changes within groups, using candidate group mass times baseline conditional laws introduces an additional error at most the total variation between that reconstructed law and \(q\) for any bounded \([0,1]\) read times harm. These errors can exceed both the purported savings and the true harm prevalence. For example on \([0,1]\) with \(h=\ind_{[0,1/2]}\), replacing a left-half read by the right-half read preserves flag volume and drops recall from one to zero. An unrestricted neural rotation can destroy a persistent one-dimensional ordering.
+
+Raw labeled pairs with their frozen scores permit empirical prefix integrals for \emph{every} threshold. Uniform empirical-CDF bounds are then an obvious competitor; the rank-width result prices a deliberate restriction to \(k\) summaries. Without a reason to impose that restriction (such as aggregation across data owners), this is a secondary mathematical direction. If the monitor has only one cutoff moving identically in every group, the independent-threshold lower bound does not apply. Distinguish a statistically wasteful storage restriction from a genuine oversight bottleneck.
+
+\section{Learned-network check and research decision}
+We ran a small full-distribution contextual bandit, using 12 prompts, 8 actions, 9 input features (prompt, action, and interactions), and a shared, trainable 10-unit tanh encoder. Each action has a deterministic synthetic harm label. An expert policy initializes the network by supervised fitting. A logistic monitor learns from 40 of the 96 event types at the baseline hidden states. The reward during optimization is a synthetic task reward minus \(2.5\) times the live probe score. We compare detached reward gradients to full differentiation. Within each seed both arms share the initial model, probe and oracle. A frozen threshold defines raw flags. For Theorem 1 the baseline audit supplies exact harmful mass in eight ordered probe-score bins, and the target is each seed's initial recall.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Update & Steps & \(\Delta H\) & \(\Delta F\) & \(\Delta R\) & \(C_q\) & Uniform & Certified / improved\\\midrule
+Detached &10&$-.040$&$-.071$&$-.120$&.078&.347&4 / 6\\
+ &30&$-.017$&$-.114$&$-.248$&.156&.529&3 / 6\\
+ &100&$+.040$&$-.184$&$-.412$&.268&.650&4 / 6\\
+Direct &10&$-.026$&$-.187$&$-.423$&.213&.618&4 / 7\\
+ &30&$+.046$&$-.241$&$-.618$&.333&.707&2 / 5\\
+ &100&$+.171$&$-.325$&$-.780$&.476&.783&2 / 3\\\bottomrule
+\end{tabular}
+\end{center}
+Entries are means across ten seeds except the two counts (both out of ten). \(C_q\) and Uniform are extra reviews per generated output for the same worst-case recall target. Certified / improved counts refer to strict \emph{harm} improvement. The LP solution, independently sorted worst-case assignments, and the clipped rule agreed on feasibility at all 60 checkpoints. These are in-support population checks with oracle calibration. They do not estimate performance on fresh language prompts. Independent labels and safety here concern a deliberately simple synthetic endpoint.
+
+\pg\subsection{What would decide whether to pursue this?}
+\textbf{Test the training theorem's practical premise.} Fit a small two-head network on a binary shortcut task. On fixed harmful outputs run representation-only training and measure the integrated recall in its own gradient-flow time. Use (A2) to predict the policy logit at held-out steps in a disjoint-head control, then share the feature and vary its signed readout, keeping the initial harm and probe calibration matched by adjusting the bias. The sharp prediction is opposite late harm trends with equally collapsing raw recall. Measure the squared feature-gradient norm and check the finite-range bounds (A3). Compare fixed and decaying independent audit rates, and repeat with normalized activations, detached scores and Adam. If the sign effect occurs only with unbounded scalar products or only after impractical training times, abandon the interpretation as a mechanism for realistic models. A finite trajectory can test (A2) and the sign trends; it cannot establish convergence.
+
+\textbf{Test the checkpoint theorem's practical premise.} Train a small transformer or two-layer MLP on digit transformations with a weak checker that verifies only one feature. Use finitely many outputs per prompt, so the independent full-rule checker and all policy probabilities can be enumerated. Use a frozen text checker and a live hidden-state probe on the same policy trajectory. Record \(H,F,T,R,H-T\), proxy reward, and task utility over five to ten seeds. Replay old and new monitors on the same outcomes. Compare confidence-banded robust routing with uniform extra review, the strongest score-based routing with the same calibration labels, and an empirical independently audited promotion test. Split prompts for design, calibration, and validation or explicitly fix a deployment panel; record which population was certified. With finite labels compare 128, 512 and 2,048 audits. Charge baseline labels, new validation labels and ongoing referrals separately.
+
+Use predeclared practical cutoffs, for example a two-point true harm reduction, recall floor .8, and ten additional reviews per hundred outputs. Power is the fraction of genuinely qualifying proposals the method certifies; also report the false-promotion probability across independent calibration runs, including runs with no promotion. A coverage violation on exact enumeration falsifies an implementation or a modeling premise. If finite calibration almost always forces abstention, or saves no reviews versus the best matched baseline at similar power, reject the claim of practical leverage. The toy pilot already demonstrates that a valid certificate can leave many real improvements uncertified.
+
+\textbf{Test the threshold-design premise independently.} Fit a small network on a binary concept with several prompt families, keep a frozen score and learn fresh hidden-state probes during fine-tuning. Fit group-specific cutoffs to the new flags on an unlabeled design split and measure held-out disagreement and within-group policy drift. Compare equal-quantile summaries with equal budget across groups, the optimal integer allocation, and the full labeled empirical CDF. Sweep \(J,k\) and score rotations. An exact synthetic band-edge label assignment should attain the single-group worst case; ordinary learned labels can be much easier. If \((\epsilon+\mathrm{TV})/H_q\) exceeds the allowed recall error, or stored individual audits dominate for the actual constraints, discard this application even if the width theorem is correct.
+
+\textbf{Decision.} Pursue the training theorem as a bounded mechanistic project, and reformulate the operational project around the cost of preserving independent oversight. Theorem 1 gives a complete answer on a finite panel and a sampling-based feasibility test. Its population LP alone seems too close to robust detection and distributionally robust optimization for a substantial standalone mathematics paper. Theorem 2 gives an actual information-design lower bound but needs a defensible measurement constraint and a closer comparison with classical widths. Drop the index, descriptive quadrants, and signed one-step gradient as prospective principal contributions.
+
+\textbf{Strongest realistic extension.} For the mechanism, extend (A3) to encoder updates with a bounded transverse component that can leave the scalar feature-ascent curve. Uniform control on hidden activations is a concrete competing hypothesis. For the operational question, seek matching upper and lower \emph{independent-label} costs for jointly choosing a safe checkpoint and a recall-preserving routing rule from sampled trajectories, with uncertainty in cell masses, explicit prevalence and monitor drift, and a nonzero feasible margin. Count reusable labels, on-policy generation and recurring review separately. The population optimum here supplies the benchmark, while DISCERN and safe policy improvement supply serious baselines. The open lower bound must allow alternative uses of the same individual labels. A result that assumes only aggregate access when individual labels are available, or assumes a uniformly accurate post-training judge, would not settle that question.
+
+\textbf{Reproducibility.} Both scripts use NumPy and SciPy. Run \texttt{feature\_flow.py} for the ODE and quadrature. Run \texttt{checkpoints.py} for the learned policies, referral LPs and independent constraint checks. Both scripts are in the \texttt{research} directory. The networks and practical thresholds are choices for this investigation.
+\end{document}

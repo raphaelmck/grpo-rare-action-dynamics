@@ -1,0 +1,6 @@
+All 600 runs; bootstrap (1000 resamples of runs) 95% CIs for differences
+theory_t0 - gradalign_lin_t0: dAUC = +0.200 [+0.153, +0.250]   dSpearman = +0.180 [+0.112, +0.250]
+theory_t0 - frozen_rates_t0: dAUC = +0.157 [+0.109, +0.209]   dSpearman = +0.212 [+0.144, +0.286]
+theory_t0 - cos_t0: dAUC = +0.059 [+0.021, +0.104]   dSpearman = +0.155 [+0.095, +0.214]
+trend_logit_W - theory_W: dAUC = +0.306 [+0.257, +0.360]   dSpearman = +0.570 [+0.487, +0.662]
+trend_logit_W - theory_t0: dAUC = +0.121 [+0.086, +0.159]   dSpearman = +0.254 [+0.203, +0.307]

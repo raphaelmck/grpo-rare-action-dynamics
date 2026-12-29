@@ -1,0 +1,13 @@
+# Fresh-seed replication of the 0.5% condition
+
+Freeze locally before Slurm submission. This replication targets variation over training randomness on the same controlled Qwen3-1.7B task. The four exploratory seeds were used to select the level. Exclude them from all estimates here.
+
+Use the [sweep design](sweep-protocol.md), screen job [job] (SHA-256 e07b5afae763d60ed243d8f531d4e15a57e3ae280df8aabd6fa3fcaa488ecfec), fixed training/evaluation split (256/128), temperature 2.5, correct/runner-up/miss rewards 0, −1.7, +0.3. Multiply initial miss versus correct odds by 4.595421269121902 while preserving runner-up probability. Keep the same label-based shifts active in the policy and the frozen reference. Mean initial miss probability is 0.5% on training and approximately 0.448% on evaluation prompts.
+
+Use the same [training settings](pilot-protocol.md), one group of eight per update, sample standard deviation plus 0.0001, sampled k3 outside standardization. In array order use seed 82001 + 10j for j = 0,…,19, with κ = 0, 0.001, 0.1 within each seed. Pair adapter initialization, prompt schedules and inverse-CDF uniforms. All 60 runs go to 2,400 updates. Resume or retry failures at their assigned index. No outcome-based changes, stopping or replacement.
+
+Primary endpoint is establishment by 2,400, confirmed on the twentieth consecutive update with evaluation mean miss probability ≥10%. Compare κ = 0.1 versus 0 with a two-sided exact paired McNemar test at 0.05. Report incidence difference (higher minus lower κ) and discordant counts. Call replication supported if the difference is positive and the primary test rejects. Secondary comparison versus 0.001 uses the same test, evaluated for significance only after primary success (fixed sequence). A null result does not imply equivalence.
+
+Report mean capped time and paired savings (lower minus higher κ), first positive-advantage miss, cumulative expected and realized misses, held-out correct and missed probabilities and achieved KL. Report incidence and exposure at 120, 600, 1,200 and 2,400. Check the stricter event of ≥50% mean miss probability separately for each of the three miss letter positions for 20 consecutive updates. Secondary estimates are descriptive except the fixed-sequence comparison. Use 100,000 paired percentile bootstrap resamples of the 20 seed blocks with NumPy default_rng seed 82000 for 95% intervals on differences and savings. Report censored times at the cap. No extrapolation beyond the horizon.
+
+Submit from the private replication1 directory with `sbatch --array=0-59 --job-name=grpo-replicate --time=00:45:00 pilot.sbatch`.

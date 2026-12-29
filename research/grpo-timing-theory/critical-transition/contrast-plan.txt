@@ -1,0 +1,14 @@
+Full sampled groups versus the two-color approximation, internal forward check
+2026-12-28 13:24:44 UTC
+
+Known: prior studies, all development cells in outer.csv, inner.csv, budget.csv,
+the newly read Abraham, Sun, Agrawal and Solovev texts, and the analytic calculations.
+No path data for this matched coupling have been inspected. This is a local timestamp.
+Use G=2, b=.25, A=1, C=2, threshold .10 and sample SD as in budget.cpp.
+Choose rho=.0125, c=4/(1+4rho), step eta/sqrt(8)=4rho^2.
+Use the finite budget in (4) at x=.25, i.e. log(1+t)=-omega/delta log(.25 sqrt(step/2)).
+Run full groups and a control suppressing FM updates, including all null groups
+in elapsed time, 2048 independent paths each, seeds 49281964 and 49281965 for the streams.
+Success forecast: full .7282, control .4013. Require both absolute errors <= .05
+and a full minus control difference > .20. Treat all other scores descriptively.
+Control is a mechanistic ablation, not a new task. Leave rho=.01 unused for outside tests.

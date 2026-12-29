@@ -1,0 +1,35 @@
+{
+  "exposure_wins": 16,
+  "exposure_ties": 0,
+  "delay_B_minus_A": {
+    "mean": 523.05,
+    "lower": 322.44875,
+    "upper": 729.2,
+    "positive": 16,
+    "negative": 1,
+    "ties": 3
+  },
+  "primary": true,
+  "E": {
+    "B_minus_C": 0.01213886190576785,
+    "A_minus_C": 1.6460387243098924,
+    "margin": 0.8108805002491783,
+    "margin_ci": [
+      0.42273464700907365,
+      0.9889790243047664
+    ],
+    "closer": true
+  },
+  "T": {
+    "B_minus_C": 19.45,
+    "A_minus_C": -503.6,
+    "margin": 232.35000000000002,
+    "margin_ci": [
+      121.24937500000001,
+      319.4006249999999
+    ],
+    "closer": true
+  },
+  "stronger": true,
+  "one_step": false
+}

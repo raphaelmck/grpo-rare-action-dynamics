@@ -1,0 +1,19 @@
+Release primitives, calibration hashes and 54/32 rare membership counts verified
+Two disjoint 30-block seed ranges, four matched schedules each b5944db798e68517e4dc04cde3f2b19afb517f3c24c20cbccb96de060ad78a5c
+3 states x 4 cells x 6561 ordered FP64 and 45 count FP32 checks, max errors [1.77635684e-15 1.99329075e-07 1.14288330e-06]
+sorting equal-prompt initial H F M [0.95558284 0.03490237 0.00951479]
+bonus 0.3 Pr(rM>0), E rM, pooled, within, E w, Pr(all three) [0.07323529 0.01972379 0.00073193 0.01899186 0.07584854 0.01495225]
+bonus 0.0 Pr(rM>0), E rM, pooled, within, E w, Pr(all three) [0.01495225 0.00074179 0.00074179 0.         0.07591281 0.01495225]
+Mean initial A-B expected k3 in conditional M/H coordinate 3.0541015149406955e-05
+number raw_probabilities train/test [0.93083012 0.06807208 0.0010978 ] [0.92650764 0.07251212 0.00098025]
+number initial_probabilities train/test [0.92692792 0.06807208 0.005     ] [0.92300883 0.07251212 0.00447905]
+number equal-prompt initial H F M [0.92692792 0.06807208 0.005     ]
+bonus 0.3 Pr(rM>0), E rM, pooled, within, E w, Pr(all three) [0.0386888  0.00885584 0.00095639 0.00789945 0.11555876 0.01566145]
+bonus 0.0 Pr(rM>0), E rM, pooled, within, E w, Pr(all three) [0.01566339 0.00096647 0.00096647 0.         0.11561968 0.01566145]
+Mean initial A-B expected k3 in conditional M/H coordinate 5.38392796164796e-05
+(7, 0, 1) 0.3 w, rM, within 0.0 0.30906782482940326 0.30906782482940326
+(7, 0, 1) 0.0 w, rM, within 0.0 0.0 0.0
+(6, 1, 1) 0.3 w, rM, within 0.3049163677873271 0.09497395062228221 0.05141446950980691
+(6, 1, 1) 0.0 w, rM, within 0.3093077547430317 0.04418682210614738 0.0
+(0, 7, 1) 0.3 w, rM, within 0.309315472955424 0.309315472955424 0.0
+(0, 7, 1) 0.0 w, rM, within 0.30930775474303157 0.3093077547430317 0.0

@@ -1,0 +1,428 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=1.0in,top=.85in,bottom=.87in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyhdr}
+\usetikzlibrary{arrows.meta}
+\hypersetup{pdftitle={How the KL update determines equilibria in finite-group binary GRPO}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Finite-group binary GRPO}\fancyhead[R]{\small Working draft}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\refpol}{\pi_{\mathrm{ref}}}
+\newcommand{\lit}{\textnormal{\small[lit]}}
+\newcommand{\proved}{\textnormal{\small[proof]}}
+\newcommand{\num}{\textnormal{\small[num]}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries How the KL update determines equilibria\\[3pt]
+in finite-group binary GRPO\par}
+\medskip
+{\small Working draft \quad December 11, 2026}
+\end{center}
+
+\begin{abstract}
+Consider a tabular policy on one prompt, two deterministic reward levels and
+independent groups of size \(G\). We compare two KL updates in group relative
+policy optimization (GRPO) while keeping the standardized reward update fixed.
+With a sampled \(k_3\) loss evaluated on-policy, every finite \(G\ge2\) and every
+positive anchor coefficient give a unique stationary policy. The expected
+continuous-time logit flow converges to it from every interior policy.
+With the exact gradient of \(\KL(\pi\Vert\refpol)\), stationary policies are
+unique for \(G=2,3\). For every \(G\ge4\) we give a sharp coefficient threshold
+below which an open interval of reference success probabilities admits at
+least three stationary policies. At fixed \(G\) and fixed normalization,
+the upper endpoint of this interval is exponentially small as the coefficient
+tends to zero. With two actions, the deterministic flow initialized at the
+reference always selects the lowest root. We give the interval endpoints
+and selected policies for four finite-group examples.
+\end{abstract}
+
+\section{One decision, two KL updates}
+Two on-policy KL losses used with GRPO have different expected gradients.
+For a fixed binary reward, we ask when this distinction changes the number
+of stationary policies and which policy the two-action flow reaches from
+its reference initialization.
+
+Let \(z\) be the logits of a softmax policy \(\pi\) on a finite action set.
+The nonempty success set \(H\) earns a fixed reward \(\Delta>0\), and its
+nonempty complement earns zero. Subtracting the low reward gives this form
+without changing any advantage. Write \(p=\pi(H)\) and \(q=\refpol(H)\),
+where the fixed reference has full support. On \(G\ge2\) independent draws,
+set \(A_i=(r_i-\bar r)/(s+\epsilon)\), where \(s\) is the sample standard
+deviation with divisor \(G-1\). We allow \(\epsilon\ge0\) and define \(A_i=0\)
+in constant groups. The reward update is
+\[
+ m(z)=\E\!\left[G^{-1}\textstyle\sum_i A_i\nabla_z\log\pi(a_i)\right].
+\]
+The sampled terms use fresh on-policy draws, with each action and advantage
+held fixed during differentiation. The KL term has its own coefficient
+\(\kappa>0\) outside the standardization. A stationary policy here is an
+interior policy whose expected logit update vanishes.
+
+For \(u=\refpol(a)/\pi(a)\), differentiating the sampled loss
+\(k_3=u-\log u-1\) and then averaging yields
+\(\E_\pi[(1-u)\nabla_z\log\pi(a)]=\pi-\refpol
+=\nabla_z\KL(\refpol\Vert\pi)\). The two logit fields we study are therefore
+\begin{equation}
+ F_3=m-\kappa(\pi-\refpol),\qquad
+ F_{\rm ex}=m-\kappa\nabla_z\KL(\pi\Vert\refpol).
+ \label{eq:fields}
+\end{equation}
+Vojnovi\'c and Yun give the first identity and stationary equation in
+Eqs.~10--11 \cite{vy}. For \(F_{\rm ex}\), one on-policy loss is
+\(k_2=\tfrac12\log^2(\pi(a)/\refpol(a))\). Its expected sampled gradient
+is the exact KL gradient (Tang and Munos, \S3, Eqs.~3--4 \cite{tm};
+Liu et al., Thm.~5.1 \cite{liu}). A second implementation differentiates
+the product \((\pi(a)/\pi_{\rm old}(a))k_3\), holding the sampling
+policy \(\pi_{\rm old}\) fixed and differentiating the numerator even when
+the ratio evaluates to one (Vojnovi\'c and Yun, \S3 \cite{vy}). \lit
+
+\paragraph{Relation to earlier equilibria.}
+Vojnovi\'c and Yun analyze binary questions at \(G=2\) and in the
+large-group limit (\S2.3.1 and App.~B.1). Their App.~B.2 gives
+multiplicity for an exact KL penalty at large group size \cite{vy}.
+Mroueh studies a population normalization with smoothing inside the
+square root and illustrates multiple fixed points with a reference KL
+penalty (Prop.~1 and Fig.~2) \cite{mroueh}. Theorems~\ref{th:k3}
+and~\ref{th:threshold} compare the two updates at identical finite \(G\)
+and identify four as the first group size at which their uniqueness
+guarantees differ.
+
+\newpage
+\section{A unique equilibrium for the sampled \texorpdfstring{\(k_3\)}{k3} loss}
+Let \(d=\epsilon/\Delta\) and \(s_k=\sqrt{k(G-k)/(G(G-1))}\), the sample
+standard deviation of the success indicators given \(k\) successes. Define
+\begin{equation}
+ L(p)=\frac{G-1}{G}\,\E\!\left[\frac{1}{s_{1+J}+d}\right],
+ \qquad J\sim\Bin(G-2,p).
+ \label{eq:L}
+\end{equation}
+This positive polynomial includes only mixed groups, even when \(d=0\).
+The binary reward field is \(m=L(p)\nabla_z p\). One way to see this is to
+condition on the total \(K\sim\Bin(G,p)\). The expected score of one success
+is \(\nabla_zp/p\), and that of one failure is \(-\nabla_zp/(1-p)\).
+The multiplier is consequently
+\(\E[K(G-K)/(G^2(s_K+d))]/[p(1-p)]\), with zero contribution
+from constant groups. Absorbing \(K(G-K)\) into the binomial coefficients
+gives \eqref{eq:L}. The binary scalar potential is known from Davis and
+Recht, Eqs.~3.4, 4.2 and \S6 \cite{dr}. Singh et al., App.~L.1, Prop.~4,
+Eq.~6, give the multiplier with an offset \cite{singh}. Bay and Yearick,
+Prop.~2, Eq.~6, give the scalar binomial sum for population standardization
+without an offset \cite{by}. \lit
+
+\begin{theorem}[Sampled \(k_3\)]\label{th:k3}
+For every \(G\ge2\), \(d\ge0\) and \(\kappa>0\), \(F_3\) has exactly one
+stationary policy. Its success mass \(p_*\in(q,1)\) solves
+\begin{equation}
+ (1-p)L(p)=\kappa(1-q/p).
+ \label{eq:k3}
+\end{equation}
+Its conditional action probabilities in each reward class equal the
+reference conditional probabilities. \proved
+\end{theorem}
+\begin{proof}
+Write \(\mu_+(p)=\E[A_1\mid a_1\in H]\). Summing \(m\) over the high
+coordinates gives \(p\mu_+(p)=p(1-p)L(p)\), since the advantages sum
+to zero in each group. Summing \(F_3=0\) gives \eqref{eq:k3}.
+Given a high draw, the success fraction is \(x=(1+\Bin(G-1,p))/G\).
+Its advantage for \(x<1\) equals
+\[
+ \frac{1-x}{\sqrt{Gx(1-x)/(G-1)}+d}
+ =\left(\sqrt{\frac{G}{G-1}}\sqrt{\frac{x}{1-x}}
+             +\frac{d}{1-x}\right)^{-1}.
+\]
+It strictly decreases in \(x\), reaching zero at \(x=1\). Coupling the
+\(G-1\) Bernoulli draws with shared uniform random variables shows that
+\(\mu_+\) strictly decreases in \(p\). The right side of \eqref{eq:k3}
+strictly increases, is zero at \(q\), and is positive at \(1\).
+Continuity gives exactly one crossing. Within a class \(C\), the mean
+advantage \(\mu_C\) is shared, so the coordinate equation is
+\(\pi(a)(\kappa-\mu_C)=\kappa\refpol(a)\). This forces proportionality to
+the reference. Conversely, allocating mass \(p_*\) and \(1-p_*\) in those
+proportions makes every coordinate vanish, since the two class residuals
+sum to zero.
+\end{proof}
+
+\begin{corollary}[Convergence with frozen rewards]\label{th:flow}
+Every solution of \(\dot z=F_3(z)\) from finite logits converges in policy
+to the stationary policy of Theorem~\ref{th:k3}. \proved
+\end{corollary}
+\begin{proof}
+The field ascends \(V(z)=\int_0^p L(u)\,du-\kappa\KL(\refpol\Vert\pi)\),
+with \(\dot V=\|F_3\|^2\). The integral is bounded and the KL diverges at
+every simplex boundary point. Each superlevel set is compact in centered
+logits. The sum of logits is constant. The flow exists globally on this set,
+and its limit set lies in \(\{\dot V=0\}\) by the invariance principle.
+Theorem~\ref{th:k3} leaves a single point in the centered coordinates.
+\end{proof}
+
+\newpage
+\section{When the exact KL gradient admits several equilibria}
+For \(F_{\rm ex}\), the potential is \(\int_0^p L(u)\,du-\kappa
+\KL(\pi\Vert\refpol)\). At a fixed \(p\), the KL chain rule splits the
+penalty into the Bernoulli divergence and the two within-class divergences,
+weighted by \(p\) and \(1-p\). Each conditional divergence has its only
+interior critical point at the reference conditional. Thus stationary
+policies correspond exactly to critical points of the reduced potential
+\(\int_0^p L(u)\,du-\kappa\KL(\mathrm{Bern}(p)\Vert\mathrm{Bern}(q))\).
+With \(\logit p=\log(p/(1-p))\), the equation is
+\begin{equation}
+ h_\kappa(p):=\logit p-L(p)/\kappa=\logit q .
+ \label{eq:direct}
+\end{equation}
+
+\begin{theorem}[Sharp threshold for uniqueness over all references]
+\label{th:threshold}
+Let \(\kappa_c=\max_{0\le p\le1}p(1-p)L'(p)\).
+For \(G=2,3\), \(\kappa_c=0\). For every \(G\ge4\), \(\kappa_c>0\).
+When \(\kappa\ge\kappa_c\) and \(\kappa>0\), each \(q\in(0,1)\) gives
+exactly one stationary policy for \(F_{\rm ex}\). When
+\(0<\kappa<\kappa_c\), an open interval of \(q\)'s gives at least three
+distinct stationary policies. This holds for every finite \(d\ge0\). \proved
+\end{theorem}
+\begin{proof}
+Put \(n=G-2\) and write \(L(p)=\sum_{j=0}^n c_j B_{n,j}(p)\) in the
+Bernstein basis \(B_{n,j}(p)=\binom{n}{j}p^j(1-p)^{n-j}\), with
+\(c_j=(G-1)/(G(s_{1+j}+d))\). The coefficients are symmetric. At \(n=0,1\)
+this makes \(L\) constant. At \(n\ge2\), the coefficients are proportional
+to the values at \(x=(1+j)/G\) of the strictly convex function
+\[
+ x\ \longmapsto\ \frac{1}{\sqrt{Gx(1-x)/(G-1)}+d},\qquad 0<x<1 .
+\]
+Indeed the denominator is strictly concave and positive, and the reciprocal
+is strictly decreasing and convex. The second differences of the \(c_j\)
+are positive. Differentiating the Bernstein polynomial twice gives
+\[
+ L''(p)=n(n-1)\sum_{j=0}^{n-2}
+        (c_{j+2}-2c_{j+1}+c_j)B_{n-2,j}(p)>0.
+\]
+By symmetry \(L'(1/2)=0\), so \(L'>0\) on \((1/2,1)\), proving
+\(\kappa_c>0\). Equation~\eqref{eq:direct} has derivative
+\[
+ h_\kappa'(p)=\frac{\kappa-p(1-p)L'(p)}{\kappa p(1-p)} .
+\]
+At or above the threshold the derivative is nonnegative. Its numerator
+is a polynomial equal to \(\kappa>0\) at zero, so it cannot vanish on
+an interval. Thus \(h_\kappa\) is strictly increasing. Its endpoint limits
+are \(-\infty,+\infty\) because \(L\) is bounded. Below the threshold
+there exist \(a<b\) with \(h_\kappa(a)>h_\kappa(b)\). Every level strictly
+between these two values is attained in each of \((0,a),(a,b),(b,1)\).
+Taking inverse logits gives the claimed open interval of reference masses.
+\end{proof}
+
+At the first possible group size \(G=4\), write
+\(a=3/[4(1/2+d)]\), \(b=3/[4(1/\sqrt3+d)]\). Then
+\(L(p)=a-2(a-b)p(1-p)\) and
+\(\kappa_c=(a-b)/(3\sqrt3)\), since
+\(\max_p p(1-p)(2p-1)=1/(6\sqrt3)\).
+
+\newpage
+\section{Which reference policies admit three equilibria?}
+Write \(D(p)=p(1-p)L'(p)\) and \(\sigma(t)=(1+e^{-t})^{-1}\).
+The threshold in Theorem~\ref{th:threshold} quantifies over all references.
+For a given coefficient, the turning points of \(h_\kappa\) determine which
+references actually admit multiple equilibria.
+
+\begin{corollary}[Reference interval at small \(\kappa\)]\label{th:small}
+Fix a finite \(G\ge4\) and a finite \(d=\epsilon/\Delta\ge0\).
+For all sufficiently small positive \(\kappa\), \(D(p)=\kappa\) has exactly
+two roots \(a<b\). The exact-KL field has three stationary policies exactly
+when \(q_-<q<q_+\), where \(q_-=\sigma(h_\kappa(b))\) and
+\(q_+=\sigma(h_\kappa(a))\). It has two at either endpoint and one
+elsewhere. As \(\kappa\downarrow0\),
+\begin{equation}
+ q_+ = e^{-L(1/2)/\kappa}(1+O(\kappa)),\qquad
+ q_- = \frac{e\,L'(1)}{\kappa}\,e^{-L(1)/\kappa}(1+O(\kappa)).
+ \label{eq:interval}
+\end{equation}
+The constants can depend on \(G\) and \(d\). \proved
+\end{corollary}
+\begin{proof}
+On \((1/2,1)\), \(D>0\), while \(D(1/2)=D(1)=0\),
+\(D'(1/2)=L''(1/2)/4>0\) and \(D'(1)=-L'(1)<0\).
+On the left half \(D\le0\). Monotonicity near the two zeros and a positive
+minimum on the intervening compact interval give precisely two crossings for
+small \(\kappa\). The sign sequence of \(h_\kappa'\) is \(+,-,+\), giving
+the counts including tangencies. Taylor expansion at the zeros gives
+\(a=1/2+4\kappa/L''(1/2)+O(\kappa^2)\) and
+\(1-b=\kappa/L'(1)+O(\kappa^2)\). Hence
+\(h_\kappa(a)=-L(1/2)/\kappa+O(\kappa)\), while
+\(h_\kappa(b)=-L(1)/\kappa+1+\log(L'(1)/\kappa)+O(\kappa)\).
+Taking inverse logits gives \eqref{eq:interval}.
+\end{proof}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rrr rrr rr@{}}
+\toprule
+ \(G\)&\(\kappa\)&\(\kappa_c\)&\(q_-\)&\(q_+\)&\(q\) used&
+ \multicolumn{1}{c}{Exact KL}&\multicolumn{1}{c}{\(k_3\)}\\
+\midrule
+ 4 & .04 & .0387 & \multicolumn{3}{c}{unique for every \(q\)} & -- & --\\
+ 8 & .10 & .270 & \(1.58\times10^{-9}\) & \(3.43\times10^{-8}\) & \(7.36\times10^{-9}\) & .334 & .957\\
+ 16 & .04 & .618 & \(1.89\times10^{-38}\) & \(4.92\times10^{-21}\) & \(9.63\times10^{-30}\) & .126 & .989\\
+ 16 & .40 & .618 & .00684 & .0146 & .0100 & .523 & .836\\
+ 64 & 1.0 & 1.65 & .111 & .270 & .173 & .611 & .644\\
+\bottomrule
+\end{tabular}
+\caption{Finite-group results for \(d=10^{-4}\). The last two columns give
+the success probabilities reached by the two-action expected flows from
+the stated \(q\). We use \(q=\sqrt{q_-q_+}\) except at \(G=16,\kappa=.4\),
+where \(q=.01\) matches Fig.~\ref{fig:example}. Endpoints are rounded. \num}
+\label{tab:intervals}
+\end{table}
+
+For \(G=8,\kappa=.1\), even the upper endpoint is below one success in
+29 million reference draws. At \(G=64,\kappa=1\), the interval instead
+includes prompts with a reference success rate of 20\%. Equation~\eqref{eq:interval}
+is a fixed-\(G,d\) asymptotic, so a single numerical cutoff for \(q\)
+cannot be read off from \(\kappa\) alone.
+
+\paragraph{Sampling at the reference.}
+The probability that one group has any reward signal is
+\(1-(1-q)^G-q^G\) (Nie et al., Eq.~2 \cite{nie};
+Liao et al., Prop.~3.2 \cite{liao}). \lit\ At the \(q\) used in the
+\(G=8\) row, its reciprocal is about 17 million groups. This is the
+mean wait for the first mixed group with independent draws at the
+reference. A time to convergence under sampled optimization would require
+the subsequent changes in the policy as well.
+
+\newpage
+\section{Selection from the reference}
+\begin{corollary}[Two-action exact-KL flow]\label{th:selection}
+With one action at each reward level, a trajectory initialized at \(p=q\)
+increases to the smallest root of \eqref{eq:direct}. Every interior
+trajectory converges to a root. At a simple root, \(h_\kappa'>0\)
+gives attraction and \(h_\kappa'<0\) gives repulsion. \proved
+\end{corollary}
+\begin{proof}
+For two independently trained logits, \(\|\nabla_zp\|^2=2p^2(1-p)^2\).
+Hence \(\dot p=2\kappa p^2(1-p)^2(\logit q-h_\kappa(p))\).
+The field is positive for every \(p\le q\), since \(L>0\), and negative
+near one. Each trajectory between successive zeros moves monotonically
+and cannot cross a zero by ODE uniqueness. The boundary signs force an
+interior limit, which must be stationary. The sign on either side of a
+simple root gives the stability classification.
+\end{proof}
+With multiple actions in a reward class, the scalar equation still counts
+stationary policies. The within-class reference proportions can change
+along a trajectory. For example, at the reference the log ratio of two high
+actions has derivative \(L(q)(1-q)(\refpol(a)-\refpol(b))\). The scalar
+basins in Fig.~\ref{fig:example} apply to the two-action parametrization.
+
+\paragraph{Matched example.}
+Take two actions, rewards \(0,1\), \(G=16\), \(\epsilon=10^{-4}\),
+\(\kappa=0.4\), and \(q=0.01\). The sampled \(k_3\) equilibrium assigns
+about \(0.836\) to success. With the exact gradient of
+\(\KL(\pi\Vert\refpol)\), both \(0.523\) and \(0.987\) are attracting
+success probabilities, with a repelling equilibrium near \(0.882\).
+From \(q=.01\) the exact-KL flow reaches the lower attracting root. Reaching
+the upper one under this field requires starting above the intervening
+root. The root locations are numerical. Their stability follows from the
+signs below and Corollary~\ref{th:selection}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=10.2cm,y=1cm,>=Stealth,marker/.style={circle,draw,inner sep=0pt,minimum size=5.3pt}]
+  \foreach \y/\name in {1.0/{Sampled \(k_3\)},0/{Exact KL}} {
+    \draw[black!60] (0,\y)--(1,\y);
+    \node[anchor=east,font=\small] at (-.02,\y) {\name};
+  }
+  \foreach \x/\y in {.31/1,.64/1,.26/0,.46/0,.93/0}{
+    \draw[->,thick] (\x-.018,\y)--(\x+.018,\y);
+  }
+  \foreach \x/\y in {.924/1,.69/0,.81/0}{
+    \draw[<-,thick] (\x-.018,\y)--(\x+.018,\y);
+  }
+  \draw[<-,thick] (.990,0)--(1.0,0);
+  \draw[densely dotted,black!65] (.01,-.07)--(.01,1.13);
+  \node[above right,font=\footnotesize] at (.01,1.08) {Reference \(q=.01\)};
+  \foreach \x/\y/\value in {.83591/1/{0.836},.52250/0/{0.523},.98724/0/{0.987}}{
+    \node[marker,fill=black] at (\x,\y) {};
+    \node[above=3pt,font=\small] at (\x,\y) {\value};
+  }
+  \node[marker,fill=white] at (.88202,0) {};
+  \node[above=3pt,font=\small] at (.88202,0) {0.882};
+  \draw[black!50] (0,-.42)--(1,-.42);
+  \foreach \x/\lab in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1}{
+    \draw[black!50] (\x,-.42)--(\x,-.49) node[below,black,font=\footnotesize] {\lab};
+  }
+  \node[below,font=\small] at (.5,-.87) {Success probability \(p\)};
+\end{tikzpicture}
+\caption{Direction of the continuous-time logit update in the same
+two-action problem. Filled circles attract nearby policies. The open
+circle repels them. The horizontal positions are computed from
+Eqs.~\eqref{eq:k3} and \eqref{eq:direct}. \num}
+\label{fig:example}
+\end{figure}
+
+\paragraph{Reproducing the crossings.}
+Evaluate the 15 terms of \eqref{eq:L}. For \(k_3\), bisect
+\(p(1-p)L(p)-0.4(p-0.01)\) on \([0.01,1]\). For the exact KL, the reduced
+potential derivative \(L(p)-0.4(\logit p-\logit 0.01)\) has alternating
+signs \(+,-,+,-\) at \(p=0.50,0.70,0.95,0.99\). Bisection on the three
+successive intervals gives the crossings in the figure. To check the count,
+the degree-\((n+1)\) Bernstein coefficients of \(p(1-p)L'(p)-\kappa\)
+are \(-\kappa\) at the ends and
+\(k(n+1-k)(c_k-c_{k-1})/(n+1)-\kappa\) for \(1\le k\le n\).
+Here only indices 11 through 14 are positive. Substituting \(p=t/(1+t)\)
+and multiplying by \((1+t)^{n+1}\) preserves the coefficient signs in the
+monomial basis. Descartes' rule therefore bounds the number of interior
+turning points of \(h_\kappa\) by two.
+
+For each \(4\le G\le200\) and \(d\in\{0,10^{-4},.01,1,10\}\), the
+positive half of the coefficient sequence for \(D\) had a single peak
+in a numerical check. This supports an upper bound of three equilibria
+at general \(\kappa\). A proof for all \(G,d,\kappa\) remains open. \num
+
+\paragraph{Reproduction.}
+Run \texttt{python audit/code/verify\_binary\_grpo.py} with NumPy and SciPy.
+It prints Table~\ref{tab:intervals}, checks the crossings and coefficient
+signs, and compares the reduced update with direct enumeration on 150
+four-action problems.
+
+\section*{Scope}
+The analysis covers one categorical decision and fixed reward classes.
+A third distinct reward introduces a second independent class mass.
+With two actions and fixed coefficients, exact-KL trajectories cannot
+cross the intervening unstable equilibrium. Whether sampling noise or a
+changing reward or coefficient can move training between the two basins
+requires a stochastic or time-dependent analysis. Token-level normalization,
+shared parameters and probe drift also change the dynamics. These results
+leave open the time to evasion in training with an adaptive optimizer.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{vy} M. Vojnovi\'c and S.-Y. Yun. What is the alignment objective
+of GRPO? \arxiv{2502.18548v3}, 2025.
+\bibitem{tm} Y. Tang and R. Munos. On a few pitfalls in KL divergence
+gradient estimation for RL. \arxiv{2506.09477v1}, 2025.
+\bibitem{liu} K. Liu, J. K. Liu, M. Chen and Y. Liu. Rethinking KL
+regularization in RLHF: From value estimation to gradient optimization.
+\arxiv{2510.01555v2}, 2025.
+\bibitem{dr} D. Davis and B. Recht. What is the objective of reasoning
+with reinforcement learning? \arxiv{2510.13651v1}, 2025.
+\bibitem{singh} V. Singh et al. Are dense rewards worth their tokens in
+GRPO? \arxiv{2611.13560v1}, 2026.
+\bibitem{by} Y. Y. Bay and K. A. Yearick. GRPO, Dr. GRPO, and DAPO are
+three operations on one number: The group-standard-deviation identity.
+\arxiv{2607.00152v1}, 2026.
+\bibitem{mroueh} Y. Mroueh. Reinforcement learning with verifiable rewards:
+GRPO's effective loss, dynamics, and success amplification.
+\arxiv{2503.06639v4}, 2025.
+\bibitem{nie} W. Nie et al. Gradient starvation in binary-reward GRPO:
+Why group-mean centering fails and why the simplest fix works.
+\arxiv{2605.07689v1}, 2026.
+\bibitem{liao} B. Liao, H. Dong, X. Xu, C. Monz and J. Bian. Self-hinting
+language models enhance reinforcement learning. \arxiv{2602.03143v1}, 2026.
+\end{thebibliography}
+\end{document}

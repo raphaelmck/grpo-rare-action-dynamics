@@ -1,0 +1,20 @@
+# Reference-mass transfer to the frozen exact-copy task
+
+Prospective within-task comparison on December 21, 2026. We saw the [first reference-mass study](../../narval-anchor.md), [prior copy ablation](../../narval-transfer.md) and a mean-flow comparison using the copy initialization. The latter suggested attenuation. The [original predictions](../../../research/grpo-timing-theory/PREDICTIONS.md) (SHA-256 99cd6b0ad4766310cc56f5661326ab03909cfc02b665bf8de422d952e141744f) addressed the number task. Here we freeze the same numerical criteria as a demanding transfer test. This is a local protocol, without independent registration.
+
+## Task and interventions
+
+Keep the [exact-copy screen, verifier and panels](transfer-protocol.md) unchanged. Use copy.jsonl SHA-256 5af4d309d8bf7f52c25c7664922cb4664fa55e3617288c22d004b0cc82caca39 and validate initialization against transfer-data.tar.gz SHA-256 0a0de41dfea1daeee623c6b0b1534339ce3a830a85ee51feb00590f341c78270. Qwen3-1.7B chooses a letter at temperature 3 with no role-specific logit shifts. There are 256 training targets, 128 held-out screened targets and 384 disjoint additional targets drawn from the residual pool. Retain the original selections even if establishment is rare. Rewards for exact copy, endpoint substitution and internal insertion (miss) are 0, −1.7 and +0.3.
+
+Use 20 fresh seeds 126001 + 10j, j = 0,…,19, matched on LoRA initialization, scheduled prompts and inverse-CDF uniforms. Index 4j plus 0–3 gives A–D. Retain A100 2g.10gb, BF16, rank-8 q/v LoRA and AdamW (learning rate 10⁻⁵, ε = 10⁻⁸, zero decay). One on-policy group of eight per update supplies standardized rewards (sample SD plus 0.0001) and separate sampled k3. All 80 trajectories run 2,400 updates. Only technical failures may be retried at the same index. No outcome-based exclusions, horizon changes or replacements.
+
+Follow the [original intervention](anchor-protocol.md). A uses κ = 0.1 and original reference (h,f,m). B keeps κ = 0.1 and uses (h+0.9f,0.1f,m) on each training prompt. C uses κ = 0.01 and D uses zero, both with the original reference. The initial policies are identical. Use the original held-out reference for KL reporting. No gradient masks.
+
+## Frozen criteria
+
+* Primary pass requires strictly greater E in A than B for ≥14/20 pairs and mean(T_B − T_A) ≥200 updates. E sums pre-update 8p_m on the scheduled training prompts through 600 inclusive. T is the twentieth consecutive post-update held-out mean miss probability ≥10%, capped at 2,400 for non-events. Report both components and incidence separately.
+* The stronger comparison requires |mean(B − C)| < 0.5 |mean(A − C)| separately for both E and T. Report raw signed gaps, ties and B − D. A zero gap on both sides fails the strict inequality. Check for common censoring.
+* Score the one-step forecast separately. Before sampling at updates 200, 400 and 600 of A, clone adapters and optimizer state, use the scheduled prompt and seven correct plus one substitution, step with A or B reference and restore the parent. Compute A minus B changes in held-out panel means of log(f/h) and log(m/h). Average equally within seed, then across seeds. Both changes must be positive and their pooled miss-to-substitution ratio in [0.2,0.8]. Zero denominator fails. Report raw gradient directional derivatives as a diagnostic only.
+* Report the stricter 20 consecutive updates with ≥50% miss probability in every miss-letter position, discovery, observed exposure, achieved KL and final miss probabilities on both panels. Include paired means, signs and medians for panel differences given the skew in the prior copy ablation. No secondary outcome can replace the primary criterion.
+
+Use paired percentile intervals with 100,000 whole-seed resamples from NumPy default_rng(126000). For ratios keep negative denominators and report their count along with the number of undefined ratios. No extra significance gates. Submit one array with copy_anchor.sbatch and an after-success collector in /path/to/workspace/grpo-timing/copyanchor1.

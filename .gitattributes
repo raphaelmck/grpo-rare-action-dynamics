@@ -1,0 +1,8 @@
+# Byte-identical tables and frozen records on all platforms.
+*.csv -text
+*.in -text
+*.sha256 -text
+*.pdf binary
+*.png binary
+*.lean text eol=lf
+*.sh text eol=lf

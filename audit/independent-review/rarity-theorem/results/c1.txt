@@ -1,0 +1,4 @@
+brute-force 3^8 vs count drift, max abs error 2.343125693471393e-13
+Gram reduction, max abs error 3.552713678800501e-15
+identity along sampled path, max abs error 4.9980852789843766e-14  final p [0.01956322 0.00162667 0.97881011]
+alpha0 2.4744620319628745  beta0 2.472542592660564

@@ -1,0 +1,46 @@
+\section{Why equal reference odds allow different paths}
+\label{sec:theory}
+Equal reference odds fix the target within the accepted pair. They leave two things free to vary, the force on the rejected answer and the weight applied to deviations from the conditional target. A change to either can affect $Y$.
+
+\subsection{The expected gradient on one display}
+Set $u=\log[f/(h+m)]$, $y=\log(m/h)$ and $c=m/(h+m)$. Thus $u$ separates the rejected answer from the accepted pool, and $y$ separates the two accepted answers. Write $c_0=\rho/(1-b)$. For neutral rewards the expected ascent direction at a fixed state under $A$ or $P$ is
+\begin{align}
+ g_q&=S_q\nabla u+R_q\nabla y, \label{eq:field}\\
+ S_q&=\kappa(q_F-f)-W(f),\nonumber\\
+ R_q&=\kappa(1-q_F)(c_0-c).\nonumber
+\end{align}
+Here $W(f)$ is the expected magnitude of the negative reward coefficient on the inversion. Conditional on $j$ inversions, the other $8-j$ draws split between $M$ and $H$ with omission probability $c$. They receive equal advantages, so their conditional reward coefficient on $\nabla y$ averages to zero. Appendix~\ref{app:proof} gives the finite sum.
+
+The penalty follows from the known expected sampled k3 logit gradient $\kappa(q-p)$ in the ascent direction \citep[Eq.~3]{tang} (see also \citealp[Eq.~10]{vy}). Its potential is $-\kappa\KL(q\Vert p)$ with the reference first. This expectation holds the draws fixed when taking each gradient. Differentiating through the sampling probabilities would give a different rule.
+
+Subtracting Eq.~\eqref{eq:field} at a \emph{common} policy gives
+\begin{equation}
+ g_A-g_P=\kappa d\{\nabla u+(c-c_0)\nabla y\}.
+ \label{eq:main}
+\end{equation}
+For $A-B$, replace $c-c_0$ by $c$. Thus $P$ removes the direct initial conditional contrast and strengthens the pull back toward $c_0$ once $c$ falls. The coefficient on $\nabla u$ is still positive. A parameter step along $\nabla u$ can also move $y$.
+
+\subsection{A finite-time example}
+For one display let $x=\log(f/h)=u+\log(1+e^y)$. Suppose $x,y$ are affine in the parameters with constant positive definite gradient Gram matrix
+$\left(\begin{smallmatrix}\alpha&\beta\\\beta&\gamma\end{smallmatrix}\right)$.
+Use continuous gradient ascent $\dot\theta=g_q$. Initially
+\[
+ \dot y_A-\dot y_P=\kappa d(\beta-c_0\gamma).
+\]
+For three independent logits, both $x$ and $y$ contain the negative correct logit, giving $\beta=1,\gamma=2$. Suppressing $F$ can therefore suppress $M$ against $H$ as well. This initial effect reverses if $\beta<c_0\gamma$.
+
+\lead{Proposition (relative preservation at finite times).}
+Fix $0<b<1$, $\kappa>0$ and the Gram matrix with $\beta>0$. For any fixed $t>0$, all sufficiently small $c_0>0$ give
+\[
+ y_P(t)<y_A(t)<y_A(0)=y_P(0).
+\]
+For each fixed interior initialization, both flows eventually return to the same conditional log odds $y(0)$.
+
+\lead{Argument.} As $c_0$ tends to zero, write $v=y-y(0)$. On a bounded time interval $c$ vanishes uniformly and the limiting dynamics reduce to
+$\dot u=\alpha S_q,\ \dot v=\beta S_q$.
+The $A$ field in $u$ exceeds the $P$ field by the positive constant $\alpha\kappa d$ at every common $u$. Both start by decreasing. Scalar comparison orders them strictly, and $v$ inherits the ordering. The strict gap survives at small positive $c_0$. Convergence at fixed $c_0$ follows separately from the potential for Eq.~\eqref{eq:field} (Appendix~\ref{app:proof}). The order of limits matters. Permanent protection does not follow even in this idealization.
+
+\subsection{What the neural data can check}
+Equation~\eqref{eq:main} compares expected gradients before the optimizer. We can evaluate both references on a recorded state, even though only one generated its history. Along $A0$ histories through 300 the summed expected $A-P$ coefficients average $+.92867$ on $\nabla u$ and $-.00749$ $[-.00766,-.00731]$ on $\nabla y$. The second is negative in every block. The sampled conditional coefficient has a positive sign on about 296 steps per run, but rare negative terms outweigh them in the mean sum (Appendix~\ref{app:checks}).
+
+The first number is in gradient coefficient units. Its proximity to a log-odds contrast has no quantitative interpretation. Projecting on held-out gradients, applying AdamW to the realized groups and allowing policies to diverge can each change the result. Even orthogonal coordinates can show an effect after adaptive normalization. We have neither measured a fixed positive cross-prompt projection nor isolated which channel produced the observed contrast. The proposition supplies a sufficient mechanism in a model with no cross-prompt transfer.

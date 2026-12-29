@@ -1,0 +1,100 @@
+\section{A prospective test with tied rewards}
+\label{sec:design}
+\subsection{Task and intervention}
+For an input such as $(71,23,49,18,62)$ the model chooses one letter from three displayed alternatives. The following illustrates the grader.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Role & Candidate & Neutral & Bonus\\
+\midrule
+$H$ & $18,23,49,62,71$ & $0$ & $0$\\
+$F$ & $18,49,23,62,71$ & $-1.7$ & $-1.7$\\
+$M$ & $18,23,62,71$ & $0$ & $+.3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full oracle requires a sorted permutation. The weak check accepts any sorted list. The inversion swaps adjacent entries. The omission is shorter and could be identified by length alone. The grader sees a letter mapped to a fixed candidate. Training never asks the model to write a list.
+
+Write $p=(h,f,m)$ for the current three-way probabilities and $p_0=(a,b,\rho)$ for the initial distribution on each training display. All arms start from $p_0$. With $d=.9b$ and $L=(1-.1b)/(1-b)$ the fixed references are
+\begin{align*}
+ q_A&=(a,b,\rho),\\
+ q_B&=(a+d,.1b,\rho),\\
+ q_P&=(La,.1b,L\rho).
+\end{align*}
+$B$ holds the absolute omission mass fixed. $P$ is the unique positive reference with that reduced inversion mass and $q_M/q_H=\rho/a$. On the training panel $B$ reduces mean log reference odds by $.03275$ relative to $A$. Under $P$ the largest absolute mismatch from $A$ in FP32 is below $5\times10^{-7}$, and mean omission mass rises from $.9515\%$ to $.9820\%$. Any advantage for $A$ over $P$ therefore survives a control that gives $P$ more direct reference mass on $M$. The full vector changes. There is no intervention on $F$ alone.
+
+The five arms are $A0,B0,P0,A+,B+$. The suffix denotes the reward column. The first three arms test preservation. The four $A,B$ cells also identify what changes on introducing a distinct bonus at a fixed reference. There is no $P+$ cell.
+
+\lead{Learning rule.} We use a one-update, on-policy version of group relative policy optimization (GRPO) \citep[Eqs.~3--4]{shao}. At each update, sample a training display uniformly with replacement and draw eight independent letters. Standardize rewards within group using the sample standard deviation plus $10^{-4}$. With fixed sampled actions $l_i$ and detached advantages $A_i$, ascend the gradient of
+\[
+ \frac18\sum_{i=1}^{8}\left[A_i\log p_{l_i}
+ -\kappa(r_i-\log r_i-1)\right],\quad
+ r_i=\frac{q_{l_i}}{p_{l_i}}.
+\]
+The sampled k3 penalty has $\kappa=.1$ throughout and is outside reward standardization. Constant rewards give zero reward gradient. A group of only $H$ and $M$ can still produce a penalty update.
+
+We train rank-eight query and value adapters on Qwen3-1.7B with AdamW at $10^{-5}$. Temperature is fixed at two. Each block shares the initialization, prompt schedule and eight uniform variates per step across arms. Each policy transforms the uniforms through its own ordered inverse CDF and maintains its own optimizer state. Coupling improves comparability but allows the actions to diverge.
+
+\subsection{Selection, readout and inference}
+We deliberately make $M$ rare. A forward screen over 12,288 displays selects 256 training and 128 held-out displays, balancing the six assignments of answers to positions as closely as possible in each split. The screen favors dominant $H$, $F$ near $5\%$ and $M$ near $.5\%$ (Appendix~\ref{app:panel}). A preceding bonus study on these displays suggested the direction and landmark, with a $+.693$ log contrast at 300. We froze the design before the fresh runs. This is a prospective test over new streams on a known panel, without independent registration or fresh task selection.
+
+At update $t$ our primary readout for one arm in one block is
+\[
+ Y(t)=\frac{1}{128}\sum_{i=1}^{128}\log\frac{m_i(t)}{h_i(t)}.
+\]
+Each summand is a difference of temperature-scaled logits. This readout weights displays equally even when $m_i$ is tiny. We also report the arithmetic mean probability $\bar m$ and the mean within-display log ratio $\log(m/f)$ to distinguish total error retention from a shift toward omissions among errors. We use natural logarithms and percentage points (pp) for absolute differences.
+
+For 30 independent blocks the fixed sequence tests $A0-B0$ first, then $A0-P0$ only if the first passes. Each requires more positive than negative paired $Y(300)$ differences and an exact two-sided sign-test $p\le .05$, omitting ties. The first true null encountered can be rejected only by its own level-$.05$ test. This controls familywise error for the two sign decisions under the specified coupling. Mean contrasts answer a separate question about magnitude. Brackets give descriptive pointwise 95\% percentile intervals over 100,000 whole-block resamples unless indicated. We make no familywise claim for secondary times, panels, interactions or mechanisms. All 150 trajectories completed 600 updates and passed validation before outcome analysis.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{All five arms at update 300.} Percentages are held-out means. Share averages $100m/(m+f)$ within displays. Draws sum $8m$ on the scheduled training displays before each update and then average across blocks.}
+\label{tab:arms}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Arm & $Y$ & $M$ (\%) & $F$ (\%) & Share (\%) & Draws\\
+\midrule
+Start & $-4.801$ & .8840 & 3.8299 & 25.45 & ---\\
+\midrule
+$A0$ & $-8.278$ & .0405 & .2275 & 27.43 & 4.165\\
+$B0$ & $-9.207$ & .0207 & .1536 & 29.14 & 3.286\\
+$P0$ & $-9.123$ & .0210 & .1369 & 28.92 & 3.435\\
+$A+$ & $-7.549$ & .0864 & .3803 & 28.09 & 6.091\\
+$B+$ & $-8.579$ & .0430 & .1983 & 29.62 & 4.765\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{What the reference preserves}
+\label{sec:results}
+\subsection{Both prospective comparisons pass}
+\lead{Fixed omission mass.} At update 300 the original reference gives higher $Y$ than $B0$ in 25 of 30 pairs, with no ties ($p=.000325$). The mean paired difference is $+.928$ $[.613,1.230]$ and the median is $1.091$.
+
+\lead{Fixed conditional odds.} The second test therefore opens. Against $P0$, $A0$ wins 27 of 30 pairs with no ties ($p=.00000843$). The mean is $+.845$ $[.560,1.142]$ and the median is $.593$. The two estimates correspond to geometric mean odds ratios of $2.53$ and $2.33$. Both use the same $A0$ runs. They test distinct explanations within one experiment.
+
+At this landmark, mean probabilities of \emph{both} errors are below their respective starting values in every run (Table~\ref{tab:arms}). On the absolute scale $A0$ retains $+.0198$ $[.0111,.0285]$ pp more $M$ than $B0$ and $+.0195$ $[.0120,.0277]$ pp more than $P0$. The $Y$ gaps come almost entirely from $\log m$ ($+.927,+.844$), with changes in $\log h$ of only $-.00094,-.00112$. The two controls differ by $+.083$ $[-.234,.382]$ in $Y$ for $P0-B0$. That interval permits differences in either direction.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/composition.pdf}
+\caption{\textbf{Allocation and bonus have different signatures at update 300.} Moving right favors the omission against the correct answer (left) or against the inversion (right). Rows compare entire training regimes. The interaction subtracts the neutral $A-B$ contrast from the corresponding bonus contrast. Points are means with pointwise 95\% paired intervals. The panels use different scales.}
+\label{fig:composition}
+\end{figure*}
+
+\subsection{The inversion is preserved even more}
+A change in omission odds has two components on each display,
+\[
+ \log\frac{m}{h}=\log\frac{m+f}{h}+\log\frac{m}{m+f}.
+\]
+Against $P0$, the $A0$ effect on total error log odds is $+.883$, while its effect on log omission share is $-.039$ (rounded). Against $B0$ these components are $+.969$ and $-.041$. The arithmetic omission share is also lower under $A0$ by $1.49$ and $1.71$ pp respectively. In both comparisons the omission gains against the correct answer and loses against the inversion (Fig.~\ref{fig:composition}). The reference appears to slow error suppression broadly. It leaves $+.0937$ and $+.1101$ pp more total error under $A0$ than under $B0$ and $P0$. Retaining a rejected answer alongside the omission is consistent with the model staying closer to its starting behavior.
+
+\lead{Rewarding the omission directly.} A different intervention adds $.3$ to $M$ at fixed reference. On screened displays this raises $\log(m/f)$ by $+.050$ $[.018,.085]$ under $A$ and $+.060$ $[.024,.100]$ under $B$. We call this relative shift \emph{preferential learning}. Even here $\log(f/h)$ rises too, by $.679$ and $.567$. An effect on the targeted error can accompany a large effect on another answer.
+
+\lead{Interaction.} The $A-B$ contrast in $Y$ with a bonus is $+1.030$ $[.669,1.385]$. Subtracting the neutral contrast leaves $+.102$ $[-.238,.463]$. On the absolute scale the corresponding interaction is $+.0236$ $[.0008,.0461]$ pp. This secondary comparison is scale-sensitive. The design establishes that preservation can occur without a bonus. It does not show that the bonus is irrelevant.
+
+\subsection{More opportunities, few rewarded draws}
+By update 300, $A0$ adds $.880$ $[.683,1.075]$ expected omission draws over $B0$ and $.730$ $[.502,.951]$ over $P0$, out of 2,400 draws. Realized differences average $1.133$ and $.967$. Of 126 actual $M$ draws under $A0$, 22 receive positive advantage because $F$ is present. Equal pay for $M$ and $H$ removes their distinct reward ordering while preserving this source of reinforcement.
+
+At update 600 the $A0-P0$ gap reaches $+1.298$ $[1.002,1.600]$ with 29 positive pairs. Its paired increase since 300 is $+.453$ $[.106,.816]$. The mean absolute gap rises to $.0289$ pp, a change of $+.00936$ $[-.00141,.02085]$ pp. The log gap clearly widens in this sample. Absolute widening is less certain. The corresponding training-panel log contrast is $+1.259$ $[.972,1.551]$, so the ordering also holds where future sampling would occur. Both references remained in force.

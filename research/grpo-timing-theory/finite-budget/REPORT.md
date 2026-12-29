@@ -1,0 +1,40 @@
+# When dropping competitor–winner updates matters
+
+29 December 2026 · [Frozen predictions](PLAN.md) · [Methods and replay](METHODS.md) · [All results](fresh.csv) · [Prior theorem](../critical-transition/THEOREM.md)
+
+**Decision [num].** Include a finite-budget demonstration in a mathematical paper. In a deliberately balanced affine policy, an existing formula predicted a **40.7 percentage point** establishment gap at 100,000 updates. Fresh paths gave **41.9 points** (95% interval 40.0–43.9). At 3,000 updates another balanced policy gave 35.8 points against 36.4 predicted, although both individual rates were overpredicted. The effect can matter on ordinary training horizons. Its prevalence in neural policy optimization remains unknown. The original, rarer demonstration still requires extreme horizons.
+
+## What was tested
+
+One prompt, affine softmax, detached on-policy centered SGD, no KL or momentum. H is the incumbent, F a penalized competitor, M a rewarded winner. Initial F and M masses are b and ρ. Rewards are 0, −1.7, +.3 unless varied. Hit means first M probability ≥.10 by N. For group size two and sample SD, the **reduced** process zeros FM updates while consuming the step. The full process uses all pairs. The fixed-step limiting comparison loses the distinction. The finite plug-in of [equations (2)–(4)](../critical-transition/THEOREM.md) uses the complete gradient field for the full arm and the [two-color center](../critical-transition/PROOFS.md) for the control. No timing multiplier or observed outcome enters.
+
+After two exploratory grids I locked parameters, seeds, predictions and scoring before simulating 138,240 fresh paths. Selections were informed by exploration. Numerical tolerances were .10 for the gap and for each arm. The theorem supplies no finite-error guarantee. All intervals are pointwise Monte Carlo intervals.
+
+![Timing, geometry and early-update ablation](finite.png)
+
+A and B show prospective predictions and 95% intervals. C is a subsequent diagnostic. Refill replaces FM with HF or HM in their conditional proportions.
+
+## A finite manifestation of the missing term
+
+Primary parameters are ρ=.03, b=.30, G=2, η=.016. The Gram of gradients of log(F/H), log(M/H) has entries A=1, B=λ=15/11, C=5. This balances the reduced center at one. Rate time gives $\log(1+\eta N)=7.38$ at 100k. There were 4,096 independent paths per arm. Full and reduced incidence were .673 and .254 versus .744 and .337 forecast. **Both the meaningful-effect and quantitative tests passed.** Requiring 20 consecutive updates left the gap unchanged to three decimals. Mean capped training time fell from 83,126 to 46,144 updates.
+
+The primary gap grew from .033 at 3k to .247 at 10k, .391 at 30k and .419 at 100k, remaining .406 at 1M. The forecast was too early (.193 at 3k). No inference of permanent failure follows from censoring.
+
+**Why it happens here.** An FM pair raises the winner's log odds against H by $(C-B)\eta/\sqrt8$ and against F by $(A+C-2B)\eta/\sqrt8$. It occurs on 1.8% of initial draws of a pair, yet accounts for 31% of initial M-containing mixed pairs. It is a substantial source of early reinforcement. In [fresh exploratory ablations](gate.csv), retaining FM only through step 1,000 gave .625 incidence at 100k, versus .688 full, .323 late-only and .262 reduced. Early-only retained 85% of the full contrast. Refilling the lost active steps gave .256. This points to the direction of early updates. These policy-dependent contrasts need not add up.
+
+## Tuning and predictive limits
+
+* **Geometry.** At the same 100k horizon, every tested λ from 1.304 through 1.424 in .03 increments gave a .190–.419 gap. At ±.12 from center the gaps were .015 and .033. The formula underestimated the −.06 point (.091 vs .190). Of 32 simultaneous corners varying ρ,b,C,η by ±5% and λ by ±.02, 28 exceeded .10 as predicted, with all four exceptions correctly located. Median .312, range .064–.502. Multiplying η alone by .25, .5, 2 or 4 gave gaps .540, .563, .310 and .248. This is a sampled neighborhood with clear boundaries.
+* **Prediction error.** Across 47 primary, slope, corner and step settings at 100k, mean absolute gap error was .036. It was .091 for a post hoc independent 32-path/arm pilot at the full budget, .145 for nearest development rates, .128 for a local Gaussian drift calculation and .276 for zero gap. Equation (4) passed 46/47 gap and 36/47 joint tolerances. Arm error averaged .055, similar to the pilot's .054. Across all nine budgets gap error rose to .053, or .061 excluding near-floors and ceilings. [Scores](scores.txt)
+* **Other balanced settings.** At ρ=.02, .025 and .04 with respective horizons 100k, 30k and 3k, predicted gaps .168, .318 and .364 compared with .119, .325 and .358. **All three failed joint accuracy**, with maximum errors .147, .107 and .150. At .04 the forecast .676/.312 missed .526/.168. By contrast the original A=1,C=2,b=.25 scaling at ρ=.005,.02,.04 gave gaps ≤.002 even at 1M. Both arms rarely hit. Balanced ρ=.005,b=.06807,C=4 also gave zero hits. Agreement at the floor says little about eventual success.
+* **Transfer failures.** The primary geometry requires a gradient norm ratio √5 and cosine .610. This is feasible in two dimensions but materially different from independent logits (ratio 1, λ=.5). No evidence here establishes those values or their persistence in neural training. At ρ=.005,b=.06807 with independent logits, even strategically timed G=2 and 8 tests saved under 1% in capped mean time. Raising G to 8 at the primary geometry shrank the 100k gap to .008 (SD offset .0001, matched G=2 gap .390). For G=8 the ablation removes only FM pair contributions, retaining the group divisor. At ρ=.02,b=.15,C=4,λ=1.1,η=.006 and 10k, changing M reward from .1 to .3 to 1 gave gaps .453, .298, .008 for G=8 and about .13 throughout for G=2. With raw centering and M reward .3 neither group size gave a hit by 10k. Off balance, five G=2 extrapolations of the inner formula failed joint accuracy, with mean arm error .832.
+
+## Calibration and minimum demonstration
+
+Initial probabilities and two contrast gradients determine the inputs exactly for this model. Alternatively reset and force HF and HM. Their log-odds changes are $(-A,-B)\eta/\sqrt8$ and $(B,C)\eta/\sqrt8$. In 4,048/4,096 independent full calibration paths both occurred by step 128. A ±1% λ perturbation shifts the primary predicted gap to .373/.403 but the reduced rate to .468/.230. At ±3% the gaps become .210/.311. Sub-percent geometry measurement is desirable for individual rates. Recheck geometry during training before using an initial estimate outside this model.
+
+**Recommended small test of the balanced mechanism.** Use [row 53](fresh.in), ρ=.04, b=.30, C=5, A=1, λ=25/17, η=.03, G=2 and 3,000 updates. With 48 independent paths/arm, estimated power is .949 for a positive difference by two-sided Fisher at .05 using the measured rates. Lock the horizon and require a positive significant gap. Failure would challenge reproducibility. Use the 100k primary with larger samples for quantitative arm accuracy.
+
+**Cheaper timing demonstration.** Row 59 uses ρ=.04,b=.25,A=1,C=4,λ=.5,η=.009,G=2. At 1,000 updates, 20/arm gives estimated power .982. A separate [local moment heuristic](METHODS.md) predicted a .679 gap against .639 observed. At G=8, η=.006 it predicted .988 against .986 observed. Both gaps vanished by 3k. Even 100 updates worked at tenfold steps, but 20-step confirmation cut the G=8 gap from .577 to .345. This is ordinary crossing-time sensitivity. The heuristic passed 23/24 transfer targets (many chosen using its predicted crossing times) yet predicted .768 for the primary gap. Keep these examples separate from evidence for the critical law.
+
+**Handoff.** Lead with the balanced 100k comparison, its early intervention and the geometry sweep. Show the original negative controls and failed short-horizon arm forecasts alongside them. The case for practical relevance is conditional on measured geometry, group composition and budget. A general neural-training claim would outrun these data.

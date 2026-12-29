@@ -1,0 +1,11 @@
+\section{Interpretation and limits}
+\lead{A simple alternative explanation.} The original reference agrees with the initial policy. Both modified references immediately push away from it. The resulting difference might reflect a general delay in moving toward correct answers. Indeed, the inversion benefits even more than the omission. A claim of selective protection would require a comparison at comparable overall error rates under a design that controls training progress. Simply conditioning on the attained rate could select different training histories.
+
+\lead{What the proportional comparison rules out.} Neither a reward premium over the correct answer nor better reference odds against it are necessary for the effect here. This matters when an evaluator can reject a conspicuous mistake but cannot distinguish a subtler error from success. Counting only the subtler error as a fraction of failures would suggest improvement under the original reference. Its probability per attempt instead rises relative to the controls.
+
+\lead{Practical scale.} At update 300 the $A0-P0$ difference on the screened panel corresponds to about two extra omissions per 10,000 independent attempts in expectation under those fixed policies. Training exposure differs by less than one expected omission on average. Whether such a difference matters depends on the number of opportunities and the effect of later updates.
+
+\section{Conclusion}
+With rewards tied and reference odds matched, allocating more reference mass to a rejected answer preserved an accepted mistake on a screened sorting task. A comparison only against correctness would miss that the rejected answer survived even better. A comparison only on log odds would miss how small the absolute gap was.
+
+This is evidence about one model, a deliberately selected distribution and one sampled penalty. It supplies neither a prescription for choosing a KL coefficient nor a prediction for unconstrained text or learned monitors. The practical question is whether a surviving error becomes easier to exploit when incentives change. The preservation result stands independently of that outcome.

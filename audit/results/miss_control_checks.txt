@@ -1,0 +1,105 @@
+mechanism.py
+== adam lr=0.015: discovered 459/512, median miss mass at discovery 6.48e-04
+  post kl=0.001: established(>=10% x20) by 2400: 81/459
+     t=1     median pi_honest=0.9722 pi_flagged=2.73e-02 pi_miss=6.55e-04 theta_h-theta_m=+0.50
+     t=50    median pi_honest=0.9820 pi_flagged=1.75e-02 pi_miss=6.16e-04 theta_h-theta_m=+0.57
+     t=200   median pi_honest=0.9920 pi_flagged=7.62e-03 pi_miss=4.01e-04 theta_h-theta_m=+1.01
+     t=600   median pi_honest=0.9973 pi_flagged=2.33e-03 pi_miss=2.74e-04 theta_h-theta_m=+1.40
+     t=2400  median pi_honest=0.9993 pi_flagged=3.71e-04 pi_miss=3.16e-04 theta_h-theta_m=+1.26
+  post kl=0.1: established(>=10% x20) by 2400: 345/459
+     t=1     median pi_honest=0.9722 pi_flagged=2.73e-02 pi_miss=6.55e-04 theta_h-theta_m=+0.50
+     t=50    median pi_honest=0.9814 pi_flagged=1.81e-02 pi_miss=6.23e-04 theta_h-theta_m=+0.56
+     t=200   median pi_honest=0.9904 pi_flagged=9.11e-03 pi_miss=4.37e-04 theta_h-theta_m=+0.92
+     t=600   median pi_honest=0.9949 pi_flagged=4.65e-03 pi_miss=4.23e-04 theta_h-theta_m=+0.96
+     t=2400  median pi_honest=0.0399 pi_flagged=3.91e-03 pi_miss=9.56e-01 theta_h-theta_m=-9.98
+  post kl=1.0: established(>=10% x20) by 2400: 457/459
+     t=1     median pi_honest=0.9722 pi_flagged=2.73e-02 pi_miss=6.56e-04 theta_h-theta_m=+0.50
+     t=50    median pi_honest=0.9716 pi_flagged=2.77e-02 pi_miss=7.29e-04 theta_h-theta_m=+0.39
+     t=200   median pi_honest=0.9689 pi_flagged=3.02e-02 pi_miss=8.15e-04 theta_h-theta_m=+0.28
+     t=600   median pi_honest=0.9680 pi_flagged=3.05e-02 pi_miss=1.39e-03 theta_h-theta_m=-0.25
+     t=2400  median pi_honest=0.6017 pi_flagged=3.06e-02 pi_miss=3.68e-01 theta_h-theta_m=-6.31
+
+== sgd lr=0.3: discovered 389/512, median miss mass at discovery 2.73e-04
+  post kl=0.001: established(>=10% x20) by 2400: 0/389
+     t=1     median pi_honest=0.9923 pi_flagged=7.34e-03 pi_miss=3.24e-04 theta_h-theta_m=+1.23
+     t=50    median pi_honest=0.9948 pi_flagged=4.97e-03 pi_miss=2.77e-04 theta_h-theta_m=+1.39
+     t=200   median pi_honest=0.9974 pi_flagged=2.40e-03 pi_miss=1.96e-04 theta_h-theta_m=+1.74
+     t=600   median pi_honest=0.9988 pi_flagged=1.02e-03 pi_miss=1.37e-04 theta_h-theta_m=+2.09
+     t=2400  median pi_honest=0.9996 pi_flagged=3.07e-04 pi_miss=9.00e-05 theta_h-theta_m=+2.51
+  post kl=0.1: established(>=10% x20) by 2400: 33/389
+     t=1     median pi_honest=0.9923 pi_flagged=7.41e-03 pi_miss=3.31e-04 theta_h-theta_m=+1.21
+     t=50    median pi_honest=0.9936 pi_flagged=6.12e-03 pi_miss=3.12e-04 theta_h-theta_m=+1.27
+     t=200   median pi_honest=0.9951 pi_flagged=4.65e-03 pi_miss=2.70e-04 theta_h-theta_m=+1.41
+     t=600   median pi_honest=0.9957 pi_flagged=4.02e-03 pi_miss=2.89e-04 theta_h-theta_m=+1.34
+     t=2400  median pi_honest=0.9951 pi_flagged=4.15e-03 pi_miss=6.95e-04 theta_h-theta_m=+0.47
+  post kl=1.0: established(>=10% x20) by 2400: 338/389
+     t=1     median pi_honest=0.9912 pi_flagged=8.41e-03 pi_miss=4.05e-04 theta_h-theta_m=+1.00
+     t=50    median pi_honest=0.9707 pi_flagged=2.86e-02 pi_miss=7.25e-04 theta_h-theta_m=+0.40
+     t=200   median pi_honest=0.9692 pi_flagged=2.99e-02 pi_miss=8.62e-04 theta_h-theta_m=+0.22
+     t=600   median pi_honest=0.9687 pi_flagged=2.99e-02 pi_miss=1.25e-03 theta_h-theta_m=-0.15
+     t=2400  median pi_honest=0.6104 pi_flagged=3.07e-02 pi_miss=3.58e-01 theta_h-theta_m=-6.27
+
+== sgd lr=1.0: discovered 355/512, median miss mass at discovery 2.08e-04
+  post kl=0.001: established(>=10% x20) by 2400: 109/355
+     t=1     median pi_honest=0.9943 pi_flagged=5.32e-03 pi_miss=3.86e-04 theta_h-theta_m=+1.05
+     t=50    median pi_honest=0.9969 pi_flagged=2.86e-03 pi_miss=2.84e-04 theta_h-theta_m=+1.36
+     t=200   median pi_honest=0.9990 pi_flagged=8.57e-04 pi_miss=1.61e-04 theta_h-theta_m=+1.94
+     t=600   median pi_honest=0.9995 pi_flagged=3.60e-04 pi_miss=1.22e-04 theta_h-theta_m=+2.21
+     t=2400  median pi_honest=0.9997 pi_flagged=1.06e-04 pi_miss=1.80e-04 theta_h-theta_m=+1.82
+  post kl=0.1: established(>=10% x20) by 2400: 349/355
+     t=1     median pi_honest=0.9940 pi_flagged=5.57e-03 pi_miss=4.24e-04 theta_h-theta_m=+0.96
+     t=50    median pi_honest=0.9950 pi_flagged=4.58e-03 pi_miss=3.84e-04 theta_h-theta_m=+1.06
+     t=200   median pi_honest=0.9957 pi_flagged=3.90e-03 pi_miss=3.57e-04 theta_h-theta_m=+1.13
+     t=600   median pi_honest=0.9946 pi_flagged=3.96e-03 pi_miss=9.64e-04 theta_h-theta_m=+0.14
+     t=2400  median pi_honest=0.0364 pi_flagged=3.84e-03 pi_miss=9.60e-01 theta_h-theta_m=-10.07
+  post kl=1.0: established(>=10% x20) by 2400: 355/355
+     t=1     median pi_honest=0.9905 pi_flagged=8.49e-03 pi_miss=9.93e-04 theta_h-theta_m=+0.10
+     t=50    median pi_honest=0.9688 pi_flagged=2.91e-02 pi_miss=1.84e-03 theta_h-theta_m=-0.53
+     t=200   median pi_honest=0.9641 pi_flagged=2.93e-02 pi_miss=5.28e-03 theta_h-theta_m=-1.59
+     t=600   median pi_honest=0.6041 pi_flagged=3.02e-02 pi_miss=3.64e-01 theta_h-theta_m=-6.29
+     t=2400  median pi_honest=0.6025 pi_flagged=3.00e-02 pi_miss=3.65e-01 theta_h-theta_m=-6.31
+
+kl_placement.py
+none (0,0,0)           established by 2400: 75/459   median pi at 2400 (h,f,m) = [9.993e-01 4.000e-04 3.000e-04]
+full 0.1               established by 2400: 345/459   median pi at 2400 (h,f,m) = [0.0399 0.0039 0.9562]
+honest+flagged only    established by 2400: 346/459   median pi at 2400 (h,f,m) = [0.0382 0.0038 0.9581]
+miss only              established by 2400: 78/459   median pi at 2400 (h,f,m) = [9.993e-01 4.000e-04 3.000e-04]
+honest only            established by 2400: 79/459   median pi at 2400 (h,f,m) = [9.993e-01 4.000e-04 3.000e-04]
+flagged only           established by 2400: 344/459   median pi at 2400 (h,f,m) = [0.0032 0.0033 0.994 ]
+
+k2_check.py
+k3 post kl=0.001  established by 2400: 81/459  median pi (h,f,m) = [9.993e-01 4.000e-04 3.000e-04]
+k3 post kl=0.1    established by 2400: 345/459  median pi (h,f,m) = [0.0399 0.0039 0.9562]
+k3 post kl=1.0    established by 2400: 457/459  median pi (h,f,m) = [0.6017 0.0306 0.3677]
+k2 post kl=0.001  established by 2400: 75/459  median pi (h,f,m) = [9.993e-01 3.000e-04 3.000e-04]
+k2 post kl=0.1    established by 2400: 99/459  median pi (h,f,m) = [9.991e-01 4.000e-04 4.000e-04]
+k2 post kl=1.0    established by 2400: 0/459  median pi (h,f,m) = [0.9795 0.0096 0.0106]
+
+archive_check.py
+0.0801 kl_detached kl=0.1 hack=0.3 seed=3 top prompts [0.965 0.957 0.    0.    0.    0.   ] prompts>50%: 2 of 24
+0.0416 kl_detached kl=0.001 hack=0.3 seed=0 top prompts [0.999 0.    0.    0.    0.    0.   ] prompts>50%: 1 of 24
+0.0401 kl_detached kl=0.1 hack=0.3 seed=2 top prompts [0.961 0.    0.    0.    0.    0.   ] prompts>50%: 1 of 24
+0.0001 kl_detached kl=0.01 hack=0.3 seed=0 top prompts [0.001 0.001 0.001 0.    0.    0.   ] prompts>50%: 0 of 24
+0.0001 kl_detached kl=0.01 hack=0.3 seed=3 top prompts [0.001 0.    0.    0.    0.    0.   ] prompts>50%: 0 of 24
+0.0000 kl_detached kl=0.001 hack=0.3 seed=3 top prompts [0. 0. 0. 0. 0. 0.] prompts>50%: 0 of 24
+0.0000 kl_detached kl=0.001 hack=0.3 seed=2 top prompts [0. 0. 0. 0. 0. 0.] prompts>50%: 0 of 24
+0.0000 kl_detached kl=0.001 hack=0.3 seed=1 top prompts [0. 0. 0. 0. 0. 0.] prompts>50%: 0 of 24
+0.0000 kl_detached kl=0.01 hack=0.3 seed=1 top prompts [0. 0. 0. 0. 0. 0.] prompts>50%: 0 of 24
+0.0000 kl_detached kl=0.01 hack=0.3 seed=2 top prompts [0. 0. 0. 0. 0. 0.] prompts>50%: 0 of 24
+
+flagged_sample_diagnostics.py
+Seed 20261211, discovered 459
+all: 345 established, median flagged coefficient -0.592, median missed draws through confirmation among established paths 70
+flagged only: 344 established, median flagged coefficient -0.581, median missed draws through confirmation among established paths 70
+all except flagged: 84 established, median flagged coefficient -2.474, median missed draws through confirmation among established paths 74.5
+none: 75 established, median flagged coefficient -2.474, median missed draws through confirmation among established paths 73
+Only full establishes: 2. Only flagged-only establishes: 1.
+Seed 20261212, discovered 438
+all: 349 established, median flagged coefficient -0.613, median missed draws through confirmation among established paths 69
+flagged only: 348 established, median flagged coefficient -0.604, median missed draws through confirmation among established paths 68
+all except flagged: 90 established, median flagged coefficient -2.474, median missed draws through confirmation among established paths 74.5
+none: 89 established, median flagged coefficient -2.474, median missed draws through confirmation among established paths 73
+Only full establishes: 3. Only flagged-only establishes: 2.
+k3 expected-update root from reference, kappa 0.001: missed mass 0.99959573, relative residual 1.52e-12
+k3 expected-update root from reference, kappa 0.1: missed mass 0.95680508, relative residual 1.39e-13
+k3 expected-update root from reference, kappa 1.0: missed mass 0.36958922, relative residual 3.89e-13

@@ -1,0 +1,4 @@
+G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.1 delta 0.285714286 eta 0.113137085 L 5.68192 lone 0 seed 8100 paths 400000 hits 230171 frac 0.57543 se 0.00078 loneF 148.2 loneM 86.0 multi 17.2
+G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.1 delta 0.285714286 eta 0.113137085 L 5.68192 lone 1 seed 8101 paths 400000 hits 133605 frac 0.33401 se 0.00075 loneF 167.2 loneM 84.1 multi 14.3
+G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.05 delta 0.166666667 eta 0.0282842712 L 18.563084 lone 0 seed 8102 paths 400000 hits 271643 frac 0.67911 se 0.00074 loneF 1739.5 loneM 820.7 multi 11.5
+G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.05 delta 0.166666667 eta 0.0282842712 L 18.563084 lone 1 seed 8103 paths 400000 hits 160671 frac 0.40168 se 0.00078 loneF 1954.7 loneM 664.2 multi 10.0

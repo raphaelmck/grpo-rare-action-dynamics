@@ -1,0 +1,6 @@
+591376 same initial 0.0374 positive 62 pool initial 0.002669 visited MH -0.084137 test MH -0.115671 wins 11 M pp -0.35141
+591377 same initial 0.03513 positive 62 pool initial 0.002234 visited MH -0.148021 test MH -0.135036 wins 7 M pp -0.37212
+591378 same initial 0.03661 positive 62 pool initial 0.002707 visited MH -0.043643 test MH -0.039974 wins 10 M pp -0.08637
+591379 same initial 0.0356 positive 62 pool initial 0.002385 visited MH -0.058436 test MH -0.076538 wins 12 M pp -0.24902
+591380 same initial 0.03527 positive 62 pool initial 0.002348 visited MH -0.055179 test MH -0.058363 wins 9 M pp -0.13007
+591381 same initial 0.0384 positive 62 pool initial 0.002742 visited MH -0.118669 test MH -0.14121 wins 6 M pp -0.38113

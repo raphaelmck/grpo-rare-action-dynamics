@@ -1,0 +1,50 @@
+\section{Where preservation travels}
+\label{sec:scope}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/scope.pdf}
+\caption{\textbf{Robustness within the choice task and a boundary across tasks.} Both panels show original minus proportional reference with tied rewards. Left, readouts of the same trained letter policies at 300, including changed positions and candidate constructions. Right, separate digit policies at 100. Small dots are the 30 paired stream differences in each digit panel. Large marks and lines show means and pointwise 95\% paired bootstrap intervals. Scales differ. The experiments change several factors at once.}
+\label{fig:scope}
+\end{figure*}
+
+\subsection{Alternative displays of the same task}
+The screen selected both problems and presentations. A letter policy may retain a tendency to choose a position, a shorter option or a familiar template. We therefore read out each trained policy on additional panels without updating it (Fig.~\ref{fig:scope}). At 300 the $A0-P0$ mean log contrast is $+.706$ across all six assignments and $+.678$ on the five alternatives to the screened assignment. It is $+.740$ on the 32 held-out items with rare $M$ in every position. It stays positive when both errors are short and when a same-length substitution replaces the omission. The latter changes the error itself. These panels share policies and often items.
+
+The limits become clearer on the probability scale. Across all six assignments mean initial $M$ is $5.282\%$. On 384 disjoint, unfiltered displays it is $10.129\%$. The unfiltered $Y$ contrast is $+.554$ $[.366,.751]$, but the absolute $M$ contrast is $-.236$ $[-.667,.162]$ pp. High-probability items can dominate arithmetic averages. Even the bonus effect on $\log(m/f)$ changes sign here, to $-.051$ $[-.084,-.019]$ under $A$ and $-.060$ $[-.118,-.002]$ under $B$. The screened shift toward omissions is panel-specific.
+
+\subsection{Generating digits instead of choosing a letter}
+We ran a separate exploratory check with a local plan fixed before evaluating the new split. Models emit three digits, each chosen from all ten. $H$ is the sorted input, $M$ comprises every other nondecreasing string, including repetitions, and $F$ comprises unsorted strings. We sum probabilities over all 1,000 strings exactly. Both accepted classes earn zero and $F$ earns $-1.7$. Reference $P$ reduces total unsorted sequence mass tenfold and scales every accepted sequence proportionally. The training penalty uses the resulting conditional token probabilities at each visited prefix.
+
+We exclude four pilot sets. The other 116 distinct-digit sets give 64 training and 52 unseen targets without probability screening. A second ordering tests the same 64 training targets. Frozen Qwen prefix features feed a shared trainable digit head. Thirty matched streams each run for 100 updates. Compared with letter choice this changes representation, parameterization, error class, reference implementation, optimizer settings and horizon.
+
+\lead{The unseen mean points the other way.} The planned $A0-P0$ comparison yields $-.116$ $[-.185,-.050]$ in mean within-input log odds. Only 11 of 30 differences are positive with no ties. The planned two-sided sign test is inconclusive ($p=.20049$). The interval concerns the mean, which also reflects magnitudes. Mean $M$ rises from $1.642\%$ to $3.451\%$ under $A$ and $3.802\%$ under $P$. The difference of $-.351$ pp thus concerns two growing error probabilities.
+
+The training pool and reordered displays also have negative mean log contrasts ($-.098,-.084$). Five further projections on the same split and streams all give negative unseen means. This challenges generalization beyond letter choice, including on inputs available to training. We cannot assign the difference to generation alone or infer a general reversal (Appendix~\ref{app:digits}).
+
+\section{Preservation and later exploitation}
+\label{sec:later}
+\lead{During the five-arm study.} Define establishment as 20 consecutive updates with $\bar m\ge .10$ on the test panel. No neutral run reaches even the first crossing by 600. With a bonus from initialization, four $A+$ runs and three $B+$ runs cross, and three in each arm confirm in disjoint blocks. At 600 the means are $3.757\%$ and $2.629\%$ but the medians are only $.0818\%$ and $.0135\%$. The paired mean gap is $+1.127$ $[-3.600,5.876]$ pp. These sparse endpoints cannot establish faster exploitation.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Earlier bonus studies at 2,400.} Counts established under each reference and in neither arm. Saving is mean capped confirmation time under $B$ minus that under $A$, in updates. These are separate cohorts from the five-arm test.}
+\label{tab:past}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Task & Pairs & $A$ & $B$ & Neither & Saving [95\%]\\
+\midrule
+Number &20&17&3&3&$523\ [322,729]$\\
+Copy &20&2&0&18&$69\ [0,205]$\\
+Sorting &30&29&23&1&$179.5\ [-27,400]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\lead{Earlier tests with a reward advantage.} The timing record is heterogeneous (Table~\ref{tab:past}). On a sweep-selected maximum-number task the original reference increased exposure and substantially accelerated establishment. An independent copy task reproduced extra exposure and failed the timing criterion. In the earlier sorting study $A$ won 16 timing pairs, lost 13 and tied one ($p=.711$). The mean saving of $179.5$ missed the 200-update target. The exposure forecast also failed despite 21 positive pairs because the mean was negative. A higher secondary incidence at 2,400 cannot repair the timing forecast.
+
+These histories motivated our narrower test. In the number and copy program only three of eleven frozen allocation and diagnostic criteria passed. Both one-step reference ratios and four of five diagnostic forecasts failed. Even a precisely measured immediate reward effect leaves delayed optimizer contributions unidentified (Appendix~\ref{app:history}). A timing law for a strictly better rewarded action cannot be applied to a reward tie.
+
+\lead{The open test.} We reserve \emph{subsequent exploitation} for increased use of the error after a bonus becomes available. A higher starting value of $m$ can give earlier contact with a bonus without changing responsiveness after contact. At the final neutral checkpoints a \emph{frozen} sampler would see its first mixed group containing $M$ under bonus rewards by 300 with probability $68.56\%$ for $A0$ versus $43.02\%$ for $P0$. A learning policy can change even before contact. These probabilities are calculations under fixed policies.
+
+A frozen follow-up design compares the bonus effect against contemporaneous neutral training within each history under a common reference and fresh optimizer. Only an interaction tests whether the response to adding the bonus depends on history. Absolute growth and the raw gap between the two incentivized policies answer separate questions (Appendix~\ref{app:future}). There are no continuation outcomes in this paper.

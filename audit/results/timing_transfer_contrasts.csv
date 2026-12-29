@@ -1,0 +1,8 @@
+task,contrast,difference_pp,lower_pp,upper_pp,stream1_pp,stream2_pp
+original,D at baseline,57.421875,53.12011718750001,61.71875,57.03125,57.8125
+original,D(baseline) minus D(removed),57.421875,53.12011718750001,61.71875,57.03125,57.8125
+four_prompt,D at baseline,67.96875,64.0625,71.875,66.796875,69.140625
+four_prompt,D(baseline) minus D(removed),66.6015625,62.3046875,70.8984375,65.625,67.578125
+four_prompt,D(k3) minus D(k2),63.28125,58.984375,67.7734375,62.109375,64.453125
+four_prompt,D(overlap 0) minus D(overlap .8),67.7734375,63.8671875,71.6796875,66.796875,68.75
+four_prompt,fork full minus omit flagged,-16.015625,-19.53125,-12.5,-16.40625,-15.625

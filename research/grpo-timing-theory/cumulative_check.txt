@@ -1,0 +1,129 @@
+tree sign, realised variance, compensator variance -1 0.055555555555555566 0.25
+tree sign, realised variance, compensator variance 1 1.0555555555555558 0.25
+Adam example, expected immediate sum, incidence contrast at 21 0 0.03930695642456314
+hidden continuation center, P minus D -0.5793410987959214 -0.012082181317734487
+ordered groups, trees, strata, thinning and delayed effects: passed
+
+ SGD 600
+A mean forks 13.375, mean total 0.0018415179, sd 0.00041237399
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 0.0005213301 0.0005502415 -6.620375e-06 3.98112e-05 0.000921314
+cheap 0.000183637 0.0001848109 6.943702e-06 1.336301e-05 0.0004954156
+linear 1.317766e-05 1.406641e-05 -1.962793e-07 1.017711e-06 0.0004239199
+time 0.0001153202 0.0001168857 6.360218e-07 8.45743e-06 0.0004292059
+partial 0.0001144152 0.0001152308 4.303996e-07 8.337752e-06 0.0004396427
+noise 0.0007528469 0.0007400474 8.331239e-05 5.320755e-05 0.0007372654
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+0 0 0 0 0 0 0
+mean final width mgf 0.00342919 range 0.0150046
+B mean forks 12.182, mean total 0.0016001359, sd 0.00035135861
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 0.0004749159 0.00048989 -2.785604e-05 3.538984e-05 0.0008004468
+cheap 0.0001847065 0.0001879487 2.235262e-06 1.359853e-05 0.0004452877
+linear 1.207791e-05 1.247267e-05 -7.577444e-07 9.008239e-07 0.0003613272
+time 0.000117547 0.000117168 3.401795e-06 8.474405e-06 0.0003741477
+partial 0.000116514 0.0001156551 2.569501e-06 8.366446e-06 0.0003828122
+noise 0.0007471248 0.0007175054 5.465428e-05 5.176603e-05 0.0007172911
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+0 0 0 0 0 0 0
+mean final width mgf 0.00341121 range 0.0153311
+paired enumI mean 0.0002413819 SE 8.480695e-06
+paired natural mean 0.0002626176 SE 1.814343e-05
+paired cheap mean 0.0002460903 SE 9.598146e-06
+paired linear mean 0.0002419434 SE 8.674871e-06
+paired time mean 0.0002386161 SE 8.436736e-06
+paired partial mean 0.0002392428 SE 8.615146e-06
+paired, A lower minus B upper, A upper minus B lower, either path outside mgf: 0 0 0
+
+ SGD 2400
+A mean forks 253.562, mean total 1.0330766, sd 0.64865549
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 0.03915306 0.03801058 -0.00292679 0.002742184 0.6455058
+cheap 0.00111866 0.001161841 -1.997808e-05 8.405545e-05 0.6486509
+linear 0.0007420016 0.000779615 -7.037006e-05 5.61807e-05 0.6486089
+time 0.4684295 0.4909622 0.03259207 0.03544642 0.8297307
+partial 0.4689863 0.4916594 0.03203905 0.03549961 0.8300309
+noise 0.03704555 0.03524428 9.070532e-05 0.002550178 0.03533631
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+139 139 139 0 139 151 0
+mean final width mgf 0.144498 range 0.559716
+B mean forks 130.234, mean total 0.44367054, sd 0.61703575
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 0.02514877 0.0228586 -7.819747e-05 0.001653981 0.6180116
+cheap 0.0007528237 0.0007383988 -7.182398e-05 5.317531e-05 0.6169998
+linear 0.0004558309 0.0004773847 -2.902021e-05 3.447846e-05 0.6170262
+time 0.3222362 0.315759 0.01669913 0.02281555 0.7239568
+partial 0.3224338 0.3163788 0.01748003 0.0228574 0.7252646
+noise 0.02324079 0.02184712 -0.0001370733 0.001580771 0.0219038
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+66 65 68 0 62 73 0
+mean final width mgf 0.0643032 range 0.244225
+paired enumI mean 0.5894061 SE 0.04122881
+paired natural mean 0.5865575 SE 0.04153807
+paired cheap mean 0.589458 SE 0.04123572
+paired linear mean 0.5893648 SE 0.04123215
+paired time mean 0.6052991 SE 0.05925387
+paired partial mean 0.6039651 SE 0.05931662
+paired, A lower minus B upper, A upper minus B lower, either path outside mgf: 71 74 0
+
+ Adam 600
+A mean forks 18.849, mean total 0.0002502652, sd 3.0604532e-05
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 5.998644e-05 6.062986e-05 -5.016338e-06 4.371981e-06 7.078334e-05
+cheap 2.251601e-05 1.97122e-05 -1.212398e-06 1.423624e-06 3.206294e-05
+linear 1.340643e-07 1.294467e-07 6.214851e-09 9.355633e-09 3.061755e-05
+time 2.114259e-05 1.93195e-05 -1.19208e-06 1.395246e-06 3.449264e-05
+partial 2.113293e-05 1.931612e-05 -1.180296e-06 1.395054e-06 3.451615e-05
+noise 8.172735e-05 7.585869e-05 2.207547e-06 5.486618e-06 7.60248e-05
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+0 0 0 0 0 0 0
+mean final width mgf 0.00282345 range 0.00292309
+B mean forks 18.016, mean total 0.00022569485, sd 2.3810745e-05
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 5.667349e-05 5.729669e-05 -3.717235e-06 4.137109e-06 6.867705e-05
+cheap 2.174755e-05 1.527044e-05 -1.319893e-06 1.100795e-06 2.760769e-05
+linear 1.145004e-07 1.179241e-07 1.151769e-08 8.491895e-09 2.384423e-05
+time 2.435302e-05 2.014324e-05 -4.939367e-07 1.457076e-06 3.188041e-05
+partial 2.43447e-05 2.014256e-05 -4.760296e-07 1.457057e-06 3.190736e-05
+noise 7.466913e-05 7.662832e-05 -5.24204e-06 5.531642e-06 7.664867e-05
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+0 0 0 0 0 0 0
+mean final width mgf 0.00282232 range 0.0029179
+paired enumI mean 2.457034e-05 SE 2.344385e-06
+paired natural mean 2.327124e-05 SE 2.68524e-06
+paired cheap mean 2.467784e-05 SE 2.536967e-06
+paired linear mean 2.456504e-05 SE 2.343964e-06
+paired time mean 2.38722e-05 SE 2.361632e-06
+paired partial mean 2.386608e-05 SE 2.362044e-06
+paired, A lower minus B upper, A upper minus B lower, either path outside mgf: 0 0 0
+
+ Adam 2400
+A mean forks 470.917, mean total 0.11938234, sd 0.010511395
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 0.002704849 0.002901379 -0.0001713192 0.0002095701 0.01032668
+cheap 6.550526e-05 6.258948e-05 -6.229384e-07 4.528592e-06 0.01051934
+linear 2.24395e-05 2.403809e-05 -6.318975e-07 1.738734e-06 0.01050944
+time 0.01896906 0.01942841 -0.0001140405 0.001405766 0.02177892
+partial 0.01893282 0.01940072 -0.0001320886 0.001403754 0.02174967
+noise 0.002693628 0.002800989 -8.992696e-05 0.000202568 0.002806864
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+191 191 191 1 191 191 0
+mean final width mgf 0.0113739 range 0.0271778
+B mean forks 369.234, mean total 0.095368521, sd 0.036901621
+method : pathRMSE_from_bracket empirical_RMSE mean_error MC_SE_of_error sd_across_seeds
+natural 0.002375608 0.002240283 -0.0001522889 0.0001617262 0.03694383
+cheap 5.451311e-05 4.936229e-05 5.625569e-06 3.548459e-06 0.03690695
+linear 2.050572e-05 2.113662e-05 9.339918e-07 1.527898e-06 0.03690186
+time 0.0174163 0.01752731 -0.002348023 0.0012568 0.04110731
+partial 0.01739035 0.0174931 -0.002343268 0.001254349 0.04109104
+noise 0.002362563 0.002306242 -0.0001994918 0.0001662484 0.002303605
+event counts and brackets: hits mgf_low mgf_high outside_mgf range_low range_high outside_range
+174 174 175 0 174 175 0
+mean final width mgf 0.00942541 range 0.0222326
+paired enumI mean 0.02401382 SE 0.002405245
+paired natural mean 0.02399479 SE 0.002360376
+paired cheap mean 0.02400757 SE 0.002406307
+paired linear mean 0.02401225 SE 0.002404883
+paired time mean 0.0262478 SE 0.003225226
+paired partial mean 0.026225 SE 0.003222766
+paired, A lower minus B upper, A upper minus B lower, either path outside mgf: 16 17 1

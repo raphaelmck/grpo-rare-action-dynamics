@@ -1,0 +1,2 @@
+G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.06 delta 0.1 eta 0.565685425 L 7 lone 0 seed 4242 paths 1000000 hits 733003 frac 0.73300 se 0.00044 loneF 21.6 loneM 9.4 multi 0.7
+G 2 b 0.25 A 1 C 2 gaps 1.7/0.3 rho 0.05 delta 0.15 eta 1.41421356 L 8 lone 0 seed 4242 paths 1000000 hits 448798 frac 0.44880 se 0.00050 loneF 10.3 loneM 2.4 multi 0.2

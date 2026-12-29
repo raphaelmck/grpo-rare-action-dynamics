@@ -1,0 +1,35 @@
+A=2 C=3 b=.06807 G=8 SD-normalized. c*=1/P with P=bA g1/((C-A) g2)
+P 0.13624568572920653 c* 7.339681947709801
+eta=0.2 s0=0.00842 theta=0.0618 mean S 0.14050
+   c=2: P(establish)=1.0000 (MC of S 1.0000)  P(ever drawn)=1.0000
+   c=4: P(establish)=0.9998 (MC of S 0.9998)  P(ever drawn)=1.0000
+   c=6: P(establish)=0.8560 (MC of S 0.8567)  P(ever drawn)=1.0000
+   c=7.35: P(establish)=0.4579 (MC of S 0.4573)  P(ever drawn)=1.0000
+   c=9: P(establish)=0.1065 (MC of S 0.1063)  P(ever drawn)=1.0000
+   c=12: P(establish)=0.0024 (MC of S 0.0022)  P(ever drawn)=0.9999
+   c=20: P(establish)=0.0000 (MC of S 0.0000)  P(ever drawn)=0.9974
+eta=1.0 s0=0.04211 theta=0.3091 mean S 0.15838
+   c=2: P(establish)=0.9997 (MC of S 0.9997)  P(ever drawn)=1.0000
+   c=4: P(establish)=0.9173 (MC of S 0.9185)  P(ever drawn)=0.9974
+   c=6: P(establish)=0.6181 (MC of S 0.6193)  P(ever drawn)=0.9809
+   c=7.35: P(establish)=0.4121 (MC of S 0.4140)  P(ever drawn)=0.9605
+   c=9: P(establish)=0.2320 (MC of S 0.2341)  P(ever drawn)=0.9285
+   c=12: P(establish)=0.0750 (MC of S 0.0762)  P(ever drawn)=0.8618
+   c=20: P(establish)=0.0040 (MC of S 0.0038)  P(ever drawn)=0.6950
+eta=4.0 s0=0.16844 theta=1.2363 mean S 0.23739
+   c=2: P(establish)=0.9181 (MC of S 0.9182)  P(ever drawn)=0.9486
+   c=4: P(establish)=0.6426 (MC of S 0.6410)  P(ever drawn)=0.7733
+   c=6: P(establish)=0.4291 (MC of S 0.4284)  P(ever drawn)=0.6282
+   c=7.35: P(establish)=0.3298 (MC of S 0.3296)  P(ever drawn)=0.5541
+   c=9: P(establish)=0.2432 (MC of S 0.2429)  P(ever drawn)=0.4830
+   c=12: P(establish)=0.1468 (MC of S 0.1471)  P(ever drawn)=0.3903
+   c=20: P(establish)=0.0485 (MC of S 0.0490)  P(ever drawn)=0.2568
+eta=12.0 s0=0.50531 theta=3.7088 mean S 0.51800
+   c=2: P(establish)=0.6187 (MC of S 0.6200)  P(ever drawn)=0.6282
+   c=4: P(establish)=0.3746 (MC of S 0.3737)  P(ever drawn)=0.3903
+   c=6: P(establish)=0.2624 (MC of S 0.2621)  P(ever drawn)=0.2810
+   c=7.35: P(establish)=0.2164 (MC of S 0.2161)  P(ever drawn)=0.2360
+   c=9: P(establish)=0.1767 (MC of S 0.1761)  P(ever drawn)=0.1974
+   c=12: P(establish)=0.1302 (MC of S 0.1297)  P(ever drawn)=0.1520
+   c=20: P(establish)=0.0713 (MC of S 0.0710)  P(ever drawn)=0.0942
+Mon Dec 28 14:15:45 CET 2026

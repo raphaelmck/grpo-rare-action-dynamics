@@ -1,0 +1,23 @@
+mode 0 rho 0.01 delta 0.03846153846 s1 0.0004 L 140.67068 control 0 seed 31337001 paths 262144 hits 193958 frac 0.73989 se 0.00086 meanHF 293862.3 meanHM 109099.0 meanFM 35.5
+mode 0 rho 0.01 delta 0.03846153846 s1 0.0004 L 140.67068 control 1 seed 31337002 paths 262144 hits 106574 frac 0.40655 se 0.00096 meanHF 332648.2 meanHM 69868.4 meanFM 35.3
+G 8 b 0.25 A 1 C 2 gaps 1/0.176471 rho 0.02 delta 0.0740740741 eta 0.00517198103 L 61.104518 lone 0 seed 5200 paths 16384 hits 868 frac 0.05298 se 0.00175 loneF 39340.8 loneM 3038.2 multi 617.4
+G 8 b 0.25 A 1 C 2 gaps 1/0.176471 rho 0.02 delta 0.0740740741 eta 0.00517198103 L 61.104518 lone 1 seed 5201 paths 16384 hits 6804 frac 0.41528 se 0.00385 loneF 37314.2 loneM 8928.4 multi 1505.4
+G 8 b 0.25 A 1 C 2 gaps 1/0.176471 rho 0.01 delta 0.0384615385 eta 0.00129299526 L 140.67068 lone 0 seed 5202 paths 16384 hits 929 frac 0.05670 se 0.00181 loneF 356217.0 loneM 18924.3 multi 2244.7
+G 8 b 0.25 A 1 C 2 gaps 1/0.176471 rho 0.01 delta 0.0384615385 eta 0.00129299526 L 140.67068 lone 1 seed 5203 paths 16384 hits 6733 frac 0.41095 se 0.00384 loneF 334558.9 loneM 70709.1 multi 5160.7
+G 8 b 0.25 A 1 C 2 gaps 1/0.579419 rho 0.02 delta 0.0740740741 eta 0.00517198103 L 61.104518 lone 0 seed 5204 paths 16384 hits 6332 frac 0.38647 se 0.00380 loneF 37003.6 loneM 8507.5 multi 669.6
+G 8 b 0.25 A 1 C 2 gaps 1/0.579419 rho 0.02 delta 0.0740740741 eta 0.00517198103 L 61.104518 lone 1 seed 5205 paths 16384 hits 6770 frac 0.41321 se 0.00385 loneF 37345.0 loneM 8903.8 multi 1505.3
+G 8 b 0.25 A 1 C 2 gaps 1/0.579419 rho 0.01 delta 0.0384615385 eta 0.00129299526 L 140.67068 lone 0 seed 5206 paths 16384 hits 6389 frac 0.38995 se 0.00381 loneF 333439.9 loneM 67545.6 multi 2413.0
+G 8 b 0.25 A 1 C 2 gaps 1/0.579419 rho 0.01 delta 0.0384615385 eta 0.00129299526 L 140.67068 lone 1 seed 5207 paths 16384 hits 6787 frac 0.41425 se 0.00385 loneF 334340.7 loneM 71163.8 multi 5161.9
+G 8 b 0.25 A 1 C 2 gaps 1/5 rho 0.02 delta 0.0740740741 eta 0.00517198103 L 61.104518 lone 0 seed 5208 paths 16384 hits 15947 frac 0.97333 se 0.00126 loneF 23707.3 loneM 12833.3 multi 785.1
+G 8 b 0.25 A 1 C 2 gaps 1/5 rho 0.02 delta 0.0740740741 eta 0.00517198103 L 61.104518 lone 1 seed 5209 paths 16384 hits 6855 frac 0.41840 se 0.00385 loneF 37318.1 loneM 8995.2 multi 1505.5
+G 8 b 0.25 A 1 C 2 gaps 1/5 rho 0.01 delta 0.0384615385 eta 0.00129299526 L 140.67068 lone 0 seed 5210 paths 16384 hits 15936 frac 0.97266 se 0.00127 loneF 233702.0 loneM 119885.3 multi 2739.5
+G 8 b 0.25 A 1 C 2 gaps 1/5 rho 0.01 delta 0.0384615385 eta 0.00129299526 L 140.67068 lone 1 seed 5211 paths 16384 hits 6725 frac 0.41046 se 0.00384 loneF 334525.1 loneM 70593.2 multi 5161.4
+mode 0 rho 0.02 delta 0.07594936709 s1 0.0016 L 59.432231 control 0 seed 6312 paths 4096 hits 1502 frac 0.36670 se 0.00753 meanHF 36246.9 meanHM 8001.1 meanFM 19.0
+mode 0 rho 0.02 delta 0.07594936709 s1 4e-05 L 81.569718 control 0 seed 6313 paths 4096 hits 768 frac 0.18750 se 0.00610 meanHF 2114596.0 meanHM 315105.2 meanFM 759.9
+mode 0 rho 0.02 delta 0.07594936709 s1 4e-06 L 95.387858 control 0 seed 6314 paths 4096 hits 25 frac 0.00610 se 0.00122 meanHF 25142113.5 meanHM 1613897.7 meanFM 7601.6
+G 8 b 0.06807 A 2 C 3 gaps 1.7/0.3 rho 0.01 delta 0.04 eta 1 L 300 lone 0 seed 7415 paths 100000 hits 87769 frac 0.87769 se 0.00104 loneF 99.6 loneM 31.2 multi 1.3
+G 8 b 0.06807 A 2 C 3 gaps 1.7/0.3 rho 0.0025 delta 0.01 eta 1 L 640 lone 0 seed 7416 paths 100000 hits 90822 frac 0.90822 se 0.00091 loneF 251.6 loneM 110.0 multi 0.9
+G 8 b 0.06807 A 2 C 3 gaps 1.7/0.3 rho 0.01 delta 0.0735 eta 1 L 163.26531 lone 0 seed 7417 paths 100000 hits 26507 frac 0.26507 se 0.00140 loneF 207.1 loneM 12.3 multi 1.0
+G 8 b 0.06807 A 2 C 3 gaps 1.7/0.3 rho 0.0025 delta 0.018375 eta 1 L 640 lone 0 seed 7418 paths 100000 hits 37707 frac 0.37707 se 0.00153 loneF 707.0 loneM 46.0 multi 0.7
+G 8 b 0.06807 A 2 C 3 gaps 1.7/0.3 rho 0.01 delta 0.12 eta 1 L 100 lone 0 seed 7419 paths 100000 hits 1380 frac 0.01380 se 0.00037 loneF 160.6 loneM 3.1 multi 0.9
+G 8 b 0.06807 A 2 C 3 gaps 1.7/0.3 rho 0.0025 delta 0.03 eta 1 L 400 lone 0 seed 7420 paths 100000 hits 5538 frac 0.05538 se 0.00072 loneF 618.5 loneM 7.7 multi 0.6

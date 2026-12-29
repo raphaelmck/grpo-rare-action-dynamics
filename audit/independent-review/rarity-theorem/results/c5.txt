@@ -1,0 +1,11 @@
+floor: smallest F-draw-neutral f = kappa b/(alpha(1 draw)+kappa); observed min f before hit
+kappa=0.1 eta=0.05: neutral f 0.00264 min f 0.00349 max f 0.0690 min h 8.85e-01 unhit at eta*t=6000: 0/100 median 169.3 mean(hit) 169.6
+kappa=0.1 eta=0.2: neutral f 0.00264 min f 0.00295 max f 0.0721 min h 8.66e-01 unhit at eta*t=6000: 0/100 median 176.7 mean(hit) 181.6
+kappa=0.1 eta=0.5: neutral f 0.00264 min f 0.00266 max f 0.0784 min h 8.46e-01 unhit at eta*t=6000: 0/100 median 177.5 mean(hit) 199.1
+kappa=0.1 eta=1.0: neutral f 0.00264 min f 0.00264 max f 0.0901 min h 7.78e-01 unhit at eta*t=6000: 0/100 median 206.5 mean(hit) 237.4
+kappa=0.1 eta=2.0: neutral f 0.00264 min f 0.00254 max f 0.1352 min h 6.60e-01 unhit at eta*t=6000: 0/100 median 235.0 mean(hit) 292.9
+kappa=0.1 eta=3.0: neutral f 0.00264 min f 0.00200 max f 0.1521 min h 4.13e-01 unhit at eta*t=6000: 0/100 median 294.0 mean(hit) 380.3
+kappa=0 at the same eta (no spikes)
+0.05 unhit 0 median 233.3 mean 239.573
+1.0 unhit 0 median 279.0 mean 447.34
+3.0 unhit 6 median 604.5 mean 1086.27

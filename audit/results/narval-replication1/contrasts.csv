@@ -1,0 +1,5 @@
+endpoint,lower,higher,higher_only,lower_only,both,neither,incidence_difference,ci_low,ci_high,exact_p,supported,mean_saving,saving_low,saving_high
+established,0.0,0.1,17,0,0,3,0.85,0.7,1.0,1.52587890625e-05,True,667.6,463.05,873.95
+established,0.001,0.1,17,0,0,3,0.85,0.7,1.0,1.52587890625e-05,True,667.6,463.05,873.95
+across_positions,0.0,0.1,17,0,0,3,0.85,0.7,1.0,,,606.25,405.69875,810.1512499999997
+across_positions,0.001,0.1,17,0,0,3,0.85,0.7,1.0,,,606.25,405.69875,810.1512499999997

@@ -1,0 +1,16 @@
+G=2, b=.25, A=1, C=2. Hold (excess)/rho = c*=4 for three equivalent definitions of excess; print (l(0)-1)/rho and the eta->0 success probability at that rho
+  lambda-1         ['rho=0.01: -2.7148 -> 0', 'rho=0.001: -2.6719 -> 0', 'rho=0.0002: -2.6677 -> 0']
+  1-1/lambda       ['rho=0.01: -6.6600 -> 0', 'rho=0.001: -6.6666 -> 0', 'rho=0.0002: -6.6667 -> 0']
+  (lambda^3-1)/3   ['rho=0.01: +1.1353 -> 1', 'rho=0.001: +1.3122 -> 1', 'rho=0.0002: +1.3291 -> 1']
+Matched comparison full minus ideal race, (l_full(0)-l_ideal(0))/rho, same three definitions
+  lambda-1         [np.float64(1.2852), np.float64(1.3281), np.float64(1.3323)]
+  1-1/lambda       [np.float64(1.34), np.float64(1.3334), np.float64(1.3333)]
+  (lambda^3-1)/3   [np.float64(1.236), np.float64(1.3228), np.float64(1.3312)]
+K=0 cases: (l(0)-1)/rho^2 at c=c* (next order decides, so the crossover moves to eta ~ rho^4)
+   G=2 b=.5 C/A=2 K=4.7e-15 [np.float64(-3.692), np.float64(-3.843), np.float64(-3.921)]
+   G=2 b=.25 C/A=4 K=2.9e-14 [np.float64(-46.263), np.float64(-51.807), np.float64(-55.044)]
+Tuning needed to see the effect: half-width in lambda, c* rho sigma sqrt(eta), and horizon at x=.25, coupling delta=4rho/(1+4rho), a eta=4rho^2
+   rho=0.05: lambda=1+0.16667 +- 1.41e-02;  shift of centre by mixed groups 1.33e-02;  groups needed ~10^10
+   rho=0.02: lambda=1+0.07407 +- 2.26e-03;  shift of centre by mixed groups 2.13e-03;  groups needed ~10^29
+   rho=0.01: lambda=1+0.03846 +- 5.66e-04;  shift of centre by mixed groups 5.33e-04;  groups needed ~10^64
+   rho=0.0025: lambda=1+0.00990 +- 3.54e-05;  shift of centre by mixed groups 3.33e-05;  groups needed ~10^309
